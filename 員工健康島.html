@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>員工健康島</title>
+<meta name="claude:search" content="員工職業安全衛生與健康服務入口網站，以手繪風格的員工健康島為主題，柔和的莫蘭迪色調。員工可了解職安、職護、職醫分工與四大職業健康保護計畫，以心血管火山試算十年心血管疾病風險，比較年度健檢方案，預約臨場醫師面談並閱讀衛教文章，另含護理師後台原型。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--oat:light-dark(#F5F0E8,#262824);--ivory:light-dark(#FCFAF6,#30332e);--sage:light-dark(#B4C2AF,#55634f);--blue:light-dark(#A9BBC9,#4c5d6a);--rose:light-dark(#D8B8B6,#6b5150);--lav:light-dark(#C7C0D5,#565068);--taupe:light-dark(#968C80,#a89e92);--deep:light-dark(#56665a,#a9bba7);--ink:light-dark(#454942,#ece8df);--mute:light-dark(#5f6359,#c4c0b6);--line:light-dark(#ddd5c8,#45483f);--btn:light-dark(#566659,#a9bba7);--btnInk:light-dark(#FCFAF6,#1e201c);--focus:#7d6b9e;--terra:light-dark(#a4502f,#e0a080);--r0:light-dark(#4f6a4c,#a8c7a2);--r1:light-dark(#7d5c1f,#e3c17f);--r2:light-dark(#9a4a2c,#eba483);--r3:light-dark(#7e3226,#f29a8c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--oat);color:var(--ink);font:17px/1.75 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip;letter-spacing:.02em}
+h1,h2,h3{font-family:"Noto Serif TC",serif;line-height:1.2;margin:0 0 .45em;font-weight:700;letter-spacing:.04em}h1{font-size:clamp(32px,5.2vw,52px);font-weight:900}h2{font-size:clamp(24px,3.2vw,34px)}h3{font-size:20px}
+a{color:var(--deep);text-underline-offset:3px}button,input,select,textarea{font:inherit;font-size:16px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:90px}
+body.calm *,body.calm *::before,body.calm *::after{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td,.stack th{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .4 0 0 0 0 .37 0 0 0 0 .32 0 0 0 .08 0"/><feComposite in2="SourceGraphic" operator="in"/></filter></svg>
+<style>
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--oat) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1240px;margin:auto;display:flex;align-items:center;gap:18px;padding:10px 20px;flex-wrap:wrap}
+.brand{font:900 20px "Noto Serif TC",serif;color:var(--ink);text-decoration:none;display:flex;gap:10px;align-items:center;letter-spacing:.08em}
+.nav{display:flex;gap:2px;overflow-x:auto;flex:1 1 420px;scrollbar-width:none}
+.nav a{flex:none;color:var(--mute);text-decoration:none;padding:10px 12px;font-size:15px;min-height:44px;display:flex;align-items:center;position:relative}
+.nav a::after{content:"";position:absolute;left:12px;right:12px;bottom:6px;height:6px;border-radius:50%;background:var(--sage);transform:scaleX(0);transition:transform .35s}
+.nav a:hover::after{transform:scaleX(.6)}.nav a[aria-current=page]{color:var(--ink);font-weight:700}.nav a[aria-current=page]::after{transform:scaleX(1);background:var(--deep);height:3px;border-radius:2px;bottom:8px}
+.tools{display:flex;gap:8px;align-items:center}
+.tools input{width:150px;background:var(--ivory);border:1px solid var(--line);border-radius:6px;padding:8px 12px;min-height:44px;color:var(--ink)}
+.tools button{white-space:nowrap;background:none;border:1px solid var(--line);border-radius:6px;color:var(--mute);min-height:44px;padding:6px 10px;cursor:pointer;font-size:14px}
+.tools button[aria-pressed=true]{background:var(--sage);color:#2f352e;border-color:var(--sage)}
+.proto{font-size:13px;color:var(--mute);text-align:center;padding:4px 16px 6px;border-top:1px dashed var(--line)}
+.proto b{color:var(--terra)}
+</style>
+<header class="top">
+ <div class="in">
+  <a class="brand" href="#home"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 28c2-9 9-15 17-15s14 6 15 15c-6 3-26 3-32 0z" fill="#B4C2AF"/><path d="M14 16l5-9 5 9z" fill="#c98f74"/><path d="M2 31c4 2 8 2 12 0s8-2 12 0 8 2 12 0" stroke="#A9BBC9" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>員工健康島</a>
+  <nav class="nav" id="nav" aria-label="主要導覽"></nav>
+  <div class="tools">
+   <input id="q" type="search" placeholder="搜尋全島" aria-label="搜尋全站">
+   <button id="motion" aria-pressed="false">減少動態</button>
+  </div>
+ </div>
+ <div class="proto"><b>原型版本</b>　預約與後台資料只存在你的瀏覽器；正式上線前需接上公司的安全後端與身分驗證。標有〔 〕的內容為待公司確認的佔位資訊。</div>
+</header>
+<style>
+main{min-height:70vh;animation:enter .6s ease both}@keyframes enter{from{opacity:0;transform:translateY(10px)}}
+.wrap{max-width:1240px;margin:auto;padding:0 20px}
+.band{padding:64px 0;position:relative}.band.ivory{background:var(--ivory)}
+.blob{position:absolute;z-index:0;pointer-events:none;opacity:.55}
+.band>.wrap{position:relative;z-index:1}
+.kicker{font:500 14px "Noto Sans TC";color:var(--deep);letter-spacing:.12em;display:flex;align-items:center;gap:10px;margin-bottom:10px}.kicker::before{content:"";width:28px;height:1px;background:currentColor}
+.lead{font-size:19px;color:var(--mute);max-width:36em}
+.grid{display:grid;gap:28px 32px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+.card{background:var(--ivory);border-radius:4px 22px 4px 22px;padding:24px 24px 22px;color:var(--ink);position:relative}
+.card.link{display:block;text-decoration:none;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.card.link:hover{transform:translateY(-4px) rotate(-.3deg)}.card.link h3{transition:color .3s}.card.link:hover h3{color:var(--deep)}
+.tag{display:inline-block;font-size:13px;line-height:1.4;padding:1px 0 1px 12px;margin:0 14px 6px 0;color:var(--mute);position:relative}
+.tag::before{content:"";position:absolute;left:0;top:.45em;width:7px;height:7px;border-radius:50%;background:var(--taupe)}
+.tag.law::before{background:#657568}.tag.guide::before{background:#8fa8bb}.tag.co::before{background:#b98f8c}.tag.pend::before{background:#b98a3e}.tag.future::before{background:#a4502f}
+.tag.law{color:var(--ink);font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:3px 16px 3px 16px;border:1.5px solid var(--btn);background:var(--btn);color:var(--btnInk);font-weight:700;cursor:pointer;text-decoration:none;transition:transform .25s,background .25s}
+.btn:hover{transform:translateY(-2px)}.btn.ghost{background:transparent;color:var(--ink)}.btn.small{min-height:40px;padding:6px 14px;font-size:15px}
+.btn.terra{background:#a4502f;border-color:#a4502f;color:#FCFAF6}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.ph{background:color-mix(in srgb,var(--rose) 35%,transparent);border-bottom:1.5px dashed var(--taupe);padding:0 4px;color:var(--ink)}
+.refs{margin-top:40px;border-top:1px solid var(--taupe);padding-top:18px;font-size:14.5px;color:var(--mute)}
+.refs h3{font-size:16px;letter-spacing:.12em}.refs li{margin-bottom:10px}.refs b{color:var(--ink)}
+details{border-top:1px solid var(--line);padding:14px 2px;margin:0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;min-height:28px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}summary::after{content:"＋";color:var(--deep);transition:transform .3s}details[open] summary::after{transform:rotate(45deg)}
+label{display:block;font-weight:500;margin:12px 0 4px;font-size:15px}
+input[type=text],input[type=number],input[type=date],input[type=time],input[type=search],select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-bottom:2px solid var(--taupe);border-radius:4px;background:var(--ivory);color:var(--ink);min-height:46px}
+input[type=checkbox]{accent-color:#657568}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+table{border-collapse:collapse;width:100%}th,td{text-align:start;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}thead th{font-size:14px;color:var(--mute);font-weight:500;border-bottom:1.5px solid var(--taupe)}
+.note{background:color-mix(in srgb,var(--sage) 28%,var(--ivory));padding:16px 20px;border-radius:2px 20px 2px 20px;margin:16px 0}
+.note.warn{background:color-mix(in srgb,#c98f74 28%,var(--ivory))}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--oat);padding:12px 22px;border-radius:4px 16px 4px 16px;z-index:50;max-width:90vw}
+[data-reveal]{opacity:0;transform:translateY(18px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}[data-reveal].in{opacity:1;transform:none}
+body.calm [data-reveal]{opacity:1;transform:none}@media (prefers-reduced-motion:reduce){[data-reveal]{opacity:1;transform:none}}
+.hand{font-family:"Noto Serif TC",serif;color:var(--mute)}
+</style>
+<main id="main" tabindex="-1"></main>
+<style>
+footer{background:var(--ivory);color:var(--mute);padding:40px 0 56px;font-size:14.5px;position:relative}
+footer::before{content:"";position:absolute;left:0;right:0;top:-24px;height:26px;background:var(--ivory);clip-path:path("M0 26 C 200 0 400 0 600 14 S 1000 30 1400 6 L 2400 6 L 2400 26 Z")}
+</style>
+<footer><div class="wrap row" style="justify-content:space-between;align-items:flex-start">
+ <div><b style="font-family:'Noto Serif TC';color:var(--ink);font-size:18px">員工健康島</b><br>員工職業安全衛生與健康服務入口。本站為衛教資訊，不取代醫師診斷。<br>每頁參考資料區均標示最後驗證日期。</div>
+ <div><a href="#admin">護理師後台（原型）</a>　·　<a href="#docs">專案文件</a></div>
+</div></footer>
+<script>
+/* ===== 預設內容（後台可編輯；以 JSON 匯出/匯入） ===== */
+const VERIFIED='2026-12-17';
+const SEED={
+version:1,
+site:{
+ nurse:{name:'〔待公司提供〕職業衛生護理師',ext:'〔分機待提供〕',email:'〔信箱待提供〕',room:'〔健康中心位置待提供〕',hours:'〔服務時間待提供〕'},
+ headcount:'〔待公司確認：全公司勞工人數、是否有特別危害健康作業人數〕'
+},
+sources:{
+ osha:{org:'總統府／全國法規資料庫',title:'職業安全衛生法（114年12月19日修正公布；修正條文經行政院令定自115年7月1日施行）',url:'https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0060001',rev:'2025-12-19',v:VERIFIED},
+ fac:{org:'勞動部／全國法規資料庫',title:'職業安全衛生設施規則（115年6月30日修正發布；部分條文116年1月1日施行）',url:'https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0060009',rev:'2026-06-30',v:VERIFIED},
+ lhp:{org:'勞動部／全國法規資料庫',title:'勞工健康保護規則（115年6月26日修正發布；115年7月1日施行，部分條文116年7月1日、117年1月1日施行）',url:'https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0060022',rev:'2026-06-26',v:VERIFIED},
+ mat:{org:'勞動部／全國法規資料庫',title:'女性勞工母性健康保護實施辦法（113年5月31日修正）',url:'https://law.moj.gov.tw/LawClass/LawAll.aspx?PCODE=N0060065',rev:'2024-05-31',v:VERIFIED},
+ pdpa:{org:'法務部／全國法規資料庫',title:'個人資料保護法',url:'https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=I0050021',rev:'〔待核對最新修正日期〕',v:'待驗證'},
+ ow:{org:'勞動部職業安全衛生署',title:'異常工作負荷促發疾病預防指引（第二版，108年4月）',url:'https://www.laws.taipei.gov.tw/lawatt/Law/A040290071008400-20190429-1000-001.pdf',rev:'2019-04',v:VERIFIED,note:'臺北市法規查詢系統轉載之勞動部公告檔；屬行政指引，非法規強制條文'},
+ fram:{org:'Circulation（美國心臟學會期刊）',title:"D'Agostino RB Sr, et al. General Cardiovascular Risk Profile for Use in Primary Care: The Framingham Heart Study. Circulation 2008;117:743–753",url:'https://pubmed.ncbi.nlm.nih.gov/18212285/',rev:'2008-02-12',v:VERIFIED},
+ framcoef:{org:'PubMed Central（同儕審查文獻表格）',title:'Framingham Risk Score 2008 男女迴歸係數對照表（用於交叉核對係數）',url:'https://pmc.ncbi.nlm.nih.gov/articles/PMC4608065/table/tbl1',rev:'—',v:VERIFIED},
+ msd:{org:'MSD Manuals',title:'Cardiovascular Risk Assessment (10-year, Framingham 2008)：平均值與基準存活率參數',url:'https://msdmanuals.com/medical-calculators/Framingham08-en.htm',rev:'—',v:VERIFIED},
+ cancer:{org:'衛生福利部國民健康署',title:'癌症篩檢服務對象與頻率（114年起擴大）',url:'https://mohw.gov.tw/cp-16-81302-1.html',rev:'2025',v:VERIFIED},
+ cancer2:{org:'衛生福利部國民健康署',title:'擴大癌症篩檢年齡層與項目',url:'https://mohw.gov.tw/cp-16-80948-1.html',rev:'2025',v:VERIFIED},
+ bp:{org:'衛生福利部國民健康署',title:'2022台灣高血壓指引建議：居家血壓722原則',url:'https://mohw.gov.tw/cp-6564-74604-1.html',rev:'2022',v:VERIFIED},
+ bp2:{org:'衛生福利部國民健康署',title:'正確量血壓：量測前注意事項',url:'https://mohw.gov.tw/cp-6560-75867-1.html',rev:'2023',v:VERIFIED},
+ mets:{org:'衛生福利部國民健康署',title:'代謝症候群「三高加二害」判定標準與腰圍',url:'https://www.mohw.gov.tw/cp-2704-55116-1.html',rev:'2019',v:VERIFIED},
+ mets2:{org:'長庚醫院（轉述國民健康署標準）',title:'代謝症候群五項判定數值',url:'https://www.cgmh.org.tw/cgmn/cgmn_file/1905014.pdf',rev:'—',v:VERIFIED},
+ egoguide:{org:'勞動部職業安全衛生署',title:'人因性危害預防計畫指引',url:'',rev:'〔待補官方連結〕',v:'待驗證'},
+ vioguide:{org:'勞動部職業安全衛生署',title:'執行職務遭受不法侵害預防指引',url:'',rev:'〔待補官方連結〕',v:'待驗證'},
+ matguide:{org:'勞動部職業安全衛生署',title:'工作場所母性健康保護技術指引',url:'',rev:'〔待補官方連結〕',v:'待驗證'}
+},
+announcements:[
+ {id:'a1',title:'〔範例〕年度員工健康檢查開放預約',body:'〔待護理師填寫：合作院所、預約期間與注意事項〕',date:'2026-12-10',status:'published',pin:true},
+ {id:'a2',title:'〔範例〕冬季保暖與血壓量測提醒',body:'氣溫驟降時血壓容易上升。有高血壓的同仁請依722原則在家量血壓，並依醫囑規則服藥。',date:'2026-12-05',status:'published'},
+ {id:'a3',title:'〔範例〕流感疫苗接種資訊',body:'〔待確認：公司是否提供到廠接種、日期與對象〕',date:'2026-11-20',status:'pending'}
+],
+seasonal:[
+ {m:[12,1,2],t:'寒流來襲顧心血管',d:'早晨起床先在被窩裡活動手腳再起身，外出注意頭頸保暖；在家依722原則量血壓。'},
+ {m:[3,4,5],t:'換季過敏與流感',d:'勤洗手、有呼吸道症狀時戴口罩並在家休息。'},
+ {m:[6,7,8,9],t:'高溫與熱危害',d:'少量多次補充水分；若出現頭暈、噁心、大量流汗後皮膚轉乾熱，立即通報主管並就醫。'},
+ {m:[10,11],t:'健檢季到了',d:'安排年度健康檢查，並把上次報告拿出來比一比。'}
+],
+faq:[
+ {q:'找職護聊健康問題，主管會知道嗎？',a:'不會主動告知。依《勞工健康保護規則》第24條第5項，健檢等健康資料的蒐集、處理與利用須遵守《個人資料保護法》。需要讓主管協助調整工作時，原則上會先與您討論並取得同意；涉及法定通報或緊急安全情形時除外。'},
+ {q:'被通知去和醫師面談，是我做錯事了嗎？',a:'不是。面談是預防性的健康服務，目的是在問題變大前一起找出調整方法，例如作息、工時安排或就醫建議，與考核、懲處無關。'},
+ {q:'一般健康檢查多久做一次？',a:'目前施行中的規定（至2027年12月31日）：65歲以上每年1次、40至未滿65歲每3年1次、未滿40歲每5年1次。2028年1月1日起改為：60歲以上每年1次、40至未滿60歲每2年1次、未滿40歲每3年1次。公司是否提供更高頻率的健檢福利，請見健檢村。'},
+ {q:'我懷孕了，要告訴誰？',a:'可以先告訴職護。法定的母性健康保護期間，是從雇主得知妊娠之日起至分娩後一年，因此越早讓職護知道，越早能評估工作環境並安排保護措施。您的資訊會依個資法保密處理。'},
+ {q:'心血管風險計算會被公司記錄嗎？',a:'不會。計算完全在您的瀏覽器中進行，輸入的數字不會傳送或儲存。'}
+],
+programs:[
+ {id:'ergo',name:'人因性危害預防計畫',icon:'🦴',short:'重複性作業、搬抬、不良姿勢造成的肌肉骨骼傷害預防',
+  what:'針對重複性作業、搬運重物、長時間不良姿勢等工作，找出可能造成肩頸、手腕、下背等肌肉骨骼疾病的危害，並改善工作設計。',
+  why:'肌肉骨骼疼痛常是慢慢累積的。越早發現痠痛與工作的關聯，越容易靠調整工作站、工具或流程改善。',
+  laws:[{t:'職業安全衛生法 第6條第2項第1款',k:'law',s:'osha',x:'雇主應妥為規劃並採取必要安全衛生措施，預防重複性作業等促發肌肉骨骼疾病。'},{t:'職業安全衛生設施規則 第324條之1',k:'law',s:'fac',x:'應分析作業流程、內容及動作，確認人因性危害因子，評估並選定改善方法，執行與評估成效，紀錄留存3年；勞工人數100人以上者應訂定人因性危害預防計畫。'},{t:'人因性危害預防計畫指引',k:'guide',s:'egoguide',x:'提供問卷、檢核表等評估工具的建議作法（行政指引，非強制條文）。'}],
+  covered:'公司內從事重複性作業、人工搬運、長時間固定姿勢（含久坐電腦作業）等工作的同仁。',
+  extra:'肌肉骨骼症狀調查中，回報疼痛程度較高或症狀持續影響工作的同仁，會由職護進一步了解並視需要安排醫師評估；具體篩選標準依公司計畫書〔待公司提供〕。',
+  emp:['填寫肌肉骨骼症狀調查問卷，誠實回報痠痛部位與程度','使用公司提供的輔具與正確搬抬方式','發現工作站或工具不合適時主動反映'],
+  er:['分析作業流程並確認人因性危害因子','評估、選定並執行改善方法，評估成效','紀錄留存3年；100人以上訂定計畫'],
+  hs:['職護：彙整症狀調查、個案追蹤與衛教','醫師：評估疼痛與工作的關聯、提出工作調整建議','職安人員：現場評估與工程改善'],
+  steps:['症狀調查問卷','職護初步分析','現場作業評估','改善方案（工程／行政／輔具）','追蹤成效'],
+  measures:['調整桌椅、螢幕與工作檯高度','提供推車、升降台等搬運輔具','工作輪替、安排短暫休息與伸展','教育正確搬抬與姿勢'],
+  follow:'職護定期追蹤已回報症狀的同仁；改善後再次評估症狀是否減輕。',
+  seek:'痠痛、麻木持續超過兩週、夜間痛醒，或出現無力、感覺異常時，請聯絡職護或就醫。',
+  scene:{t:'情境：每天組裝伺服器的小林',d:'小林每天重複鎖螺絲數百次，最近手腕發麻。他在症狀問卷勾選了中度疼痛，職護聯繫他了解狀況，職安人員到現場發現工作檯太高，改用可調式工作檯並換成電動起子後，症狀逐漸改善。'}},
+ {id:'over',name:'異常工作負荷促發疾病預防計畫',icon:'⏰',short:'輪班、夜間工作、長工時的過勞預防',
+  what:'針對輪班、夜間工作、長時間工作等異常工作負荷，辨識高風險同仁，並透過醫師面談、工時調整與健康管理預防腦心血管疾病（俗稱過勞）。',
+  why:'長時間處於高工作負荷，加上原本的心血管危險因子，可能促發腦中風或心臟病。及早辨識、及早調整可以降低風險。',
+  laws:[{t:'職業安全衛生法 第6條第2項第2款',k:'law',s:'osha',x:'雇主使勞工從事輪班、夜間工作、長時間工作等作業，應妥為規劃並採取必要措施。'},{t:'職業安全衛生設施規則 第324條之2',k:'law',s:'fac',x:'應辨識及評估高風險群、安排醫師面談及健康指導、調整或縮短工時及更換工作內容、實施健康檢查管理及促進、執行成效評估改善，紀錄留存3年；依規定配置醫護人員者應訂定預防計畫。'},{t:'異常工作負荷促發疾病預防指引（第二版）',k:'guide',s:'ow',x:'建議以Framingham風險評分或WHO/ISH風險圖評估10年心血管風險，再與工作負荷結合分級（行政指引）。'}],
+  covered:'從事輪班、夜間工作、長時間工作及其他異常工作負荷（如經常出差、時差、高度精神緊張）的同仁。',
+  extra:'依指引的分級方式，綜合「10年心血管疾病風險」與「工作負荷程度」，屬高度風險者由醫師提供面談與指導；中度風險者可由健康服務人員提供諮詢。',
+  emp:['填寫過勞量表與工作負荷問卷','接受健康檢查並提供結果給職護評估','參加醫師面談並配合健康指導'],
+  er:['工時管理、提供加班與班表資料','依醫師建議調整工時或工作內容','保存執行紀錄3年'],
+  hs:['職護：篩選高風險群、整合健檢與問卷資料','醫師：面談、判定風險並提出工時建議（《勞工健康保護規則》第25條）','人資：提供工時資料、協助調整'],
+  steps:['工時與班表篩選','健檢資料計算10年心血管風險','過勞量表／負荷評估','風險矩陣分級','醫師面談與工作調整','追蹤與成效評估'],
+  measures:['調整班表、減少連續夜班','縮短工時或暫停加班','安排充足休息與睡眠','三高控制與戒菸支持'],
+  follow:'依風險等級定期追蹤；醫師面談結果與建議措施會記錄並追蹤落實。',
+  seek:'出現胸悶胸痛、單側無力、說話不清、突然劇烈頭痛時，請立即撥打119。',
+  scene:{t:'情境：連續趕專案的阿明',d:'阿明連續三個月每月加班超過80小時，健檢顯示血壓偏高。職護把他的資料放進風險矩陣後屬高度風險，安排與臨場醫師面談；醫師建議暫時減少加班並追蹤血壓，主管配合調整人力。'}},
+ {id:'vio',name:'執行職務遭受不法侵害預防計畫',icon:'🛡️',short:'來自客戶、訪客等第三方的暴力與騷擾預防；職場霸凌另有專章',
+  what:'預防同仁在工作時遭受他人以言語、肢體、心理等方式的不法侵害，並建立申訴、調查與協助機制。',
+  why:'職場暴力會造成身心傷害。事先評估風險、設計環境並建立清楚的求助管道，可以減少事件發生並保護受害者。',
+  laws:[{t:'職業安全衛生法 第6條第2項第3款',k:'law',s:'osha',x:'預防執行職務因他人行為遭受身體或精神不法侵害，並建立申訴、調查及處理程序。'},{t:'職業安全衛生設施規則 第324條之3',k:'law',s:'fac',x:'115年6月30日修正、115年7月1日施行：針對第三人造成的不法侵害，應採取危害辨識評估、環境配置、人力調整、行為規範、教育訓練、申訴管道與調查程序、協助措施等，紀錄留存3年；勞工人數100人以上應訂定預防計畫。'},{t:'職業安全衛生法 第二章之一 職場霸凌之防治（第22條之1至第22條之3）',k:'law',s:'osha',x:'115年7月1日施行：明定職場霸凌定義、雇主依規模訂定防治措施、知悉後的處理義務，以及被申訴人為最高負責人時的外部申訴機制。相關子法名稱與細節〔待驗證〕。'},{t:'執行職務遭受不法侵害預防指引',k:'guide',s:'vioguide',x:'建議作法與評估工具（行政指引）。'}],
+  covered:'全體同仁，特別是需接觸客戶、訪客、承攬商或獨自作業的職務。',
+  extra:'已遭受不法侵害或霸凌的同仁，會由專責單位依程序調查，並視需要提供醫療、心理諮商或法律協助。',
+  emp:['遵守公司行為規範','遇到或目睹事件時透過申訴管道通報','參加相關教育訓練'],
+  er:['辨識及評估危害、調整環境與人力配置','建立並公開申訴管道、調查與處理程序','提供受害者協助並保密；紀錄留存3年'],
+  hs:['職護：受害同仁的身心健康關懷與轉介','醫師：評估身心影響、提出工作調整建議','申訴處理單位：依程序調查〔單位名稱待公司提供〕'],
+  steps:['危害辨識與風險評估','環境與作業調整','教育訓練與行為規範','事件通報／申訴','調查與處理','受害者協助與追蹤'],
+  measures:['高風險接待區設置緊急求助方式','避免單獨處理高衝突事件','明確的申訴專線與信箱','事後關懷與諮商資源'],
+  follow:'事件後由職護提供身心關懷；調查與改善結果依程序回饋。',
+  seek:'遭受暴力或威脅、感到持續害怕或身心不適時，可立即聯絡申訴窗口或職護；有立即危險請撥打110。',
+  scene:{t:'情境：接待訪客的小陳',d:'小陳在櫃台遇到情緒激動的訪客大聲辱罵。她依流程按下求助鈴，主管到場協助。事後職護關心她的睡眠與情緒，並轉介員工協助方案〔是否提供待確認〕。'}},
+ {id:'mat',name:'母性健康保護計畫',icon:'🤰',short:'懷孕、產後一年、哺乳期同仁的工作環境評估與適性安排',
+  what:'對妊娠中、分娩後未滿一年或哺乳中的同仁，評估工作環境中可能影響母體、胎兒或嬰兒健康的危害，並依風險分級安排工作。',
+  why:'某些化學品、輪班夜班、搬重物或長時間站立等工作，在懷孕和哺乳期間影響可能更大。及早評估可以兼顧健康與工作權益。',
+  laws:[{t:'職業安全衛生法 第30條、第31條',k:'law',s:'osha',x:'第30條限制妊娠中及分娩後未滿一年女性從事特定危險有害工作；第31條要求指定事業對母性健康危害進行評估、控制及分級管理，並依醫師評估採取工作調整。'},{t:'女性勞工母性健康保護實施辦法 第2條、第3條',k:'law',s:'mat',x:'保護期間：雇主得知妊娠之日起至分娩後一年。依《勞工健康保護規則》應配置醫護人員的事業單位，其勞工於保護期間從事特定工作（如作業姿勢、人力提舉、輪班、夜班、單獨工作、工作負荷等）應實施母性健康保護。'},{t:'女性勞工母性健康保護實施辦法 第5條、第6條',k:'law',s:'mat',x:'勞工人數100人以上者另應訂定母性健康保護計畫；由職安人員會同醫護人員辨識評估危害、區分風險等級並分級管理。'},{t:'工作場所母性健康保護技術指引',k:'guide',s:'matguide',x:'評估方法與表單建議（行政指引）。'}],
+  covered:'保護期間（雇主得知妊娠之日起至分娩後一年）的同仁；哺乳中的同仁可依公司計畫申請評估。',
+  extra:'經評估屬第二級或第三級管理者，會由醫師面談並提出工作適性安排建議；第一級者維持一般健康管理。',
+  emp:['盡早告知職護懷孕或哺乳狀況（越早評估越能保護）','填寫健康情形自我評估表','參加醫師面談，表達自己的工作意願'],
+  er:['危害評估與風險分級管理','依醫師建議調整工作或更換職務，並尊重本人意願','紀錄保存〔年限依法規條文待核對〕'],
+  hs:['職護：受理通報、初步評估、追蹤至產後一年','醫師：面談、判定管理等級、提出適性安排建議','職安人員：現場危害評估'],
+  steps:['同仁告知職護','填寫自評表','工作環境危害評估','風險分級（第一／二／三級）','醫師面談與工作適性安排','定期追蹤至產後一年'],
+  measures:['調整夜班或輪班','避免搬抬重物、長時間站立','遠離生殖毒性化學品','提供哺乳室與集乳時間'],
+  follow:'職護在孕期與產後定期關心，工作或健康狀況改變時重新評估。',
+  seek:'出現出血、劇烈腹痛、嚴重頭痛、視力模糊、胎動明顯減少時，請立即就醫。',
+  scene:{t:'情境：剛得知懷孕的小美',d:'小美在產線輪值夜班。她私下告訴職護後，職護與職安人員評估她的作業，醫師面談後建議暫時改為日班；整個過程只有必要的人知道她懷孕的消息。'}}
+],
+services:[
+ {who:'職業安全衛生人員',icon:'🦺',duty:['擬訂、規劃、推動安全衛生管理事項','現場危害辨識與作業環境改善','職業災害調查與通報','安全衛生教育訓練'],when:'設備危險、化學品外洩、作業環境問題、發生工傷事故',law:'職業安全衛生法 第23條（安全衛生管理）',k:'law',s:'osha'},
+ {who:'職業衛生護理師（職護）',icon:'🩺',duty:['健檢結果分析評估、健康管理與資料保存','健檢異常追蹤與健康指導','高風險個案（母性保護、職業傷病、異常負荷等）評估與個案管理','健康促進、諮詢、急救與緊急應變規劃','協助安排醫師面談'],when:'看不懂健檢報告、身體不適想諮詢、懷孕告知、需要轉介醫師',law:'勞工健康保護規則 第9條、第11條',k:'law',s:'lhp'},
+ {who:'職業醫學科醫師（臨場服務醫師）',icon:'👩‍⚕️',duty:['健檢結果綜合判定與分級','面談：異常工作負荷、母性保護、復工評估','評估健康與工作的關聯並提出工作調整建議','工時相關建議（勞工健康保護規則第25條）'],when:'職護轉介、需要工作適性評估、職業病疑慮、傷病後復工',law:'勞工健康保護規則 第9條、第22條、第25條',k:'law',s:'lhp'}
+],
+legalHS:[
+ {t:'50人以上應置勞工健康服務人員或委託專業機構',k:'law',s:'osha',x:'職業安全衛生法第22條（114年12月19日修正、115年7月1日施行）。'},
+ {t:'300人以上（或特別危害健康作業50人以上）：僱用或特約醫師並僱用護理人員',k:'law',s:'lhp',x:'勞工健康保護規則第3條，依附表配置人力與臨場頻率。'},
+ {t:'50人以上未滿300人：特約醫護人員臨場服務',k:'law',s:'lhp',x:'勞工健康保護規則第4條。'},
+ {t:'健康資料依個人資料保護法處理',k:'law',s:'lhp',x:'勞工健康保護規則第24條第5項；個人資料保護法將健康檢查資料列為特種個資〔條次待核對〕。'},
+ {t:'未提供健康資料或未同意者，仍可獲部分服務',k:'law',s:'lhp',x:'勞工健康保護規則第10條第2項。'}
+],
+exams:[
+ {year:2027,status:'draft',intro:'〔待護理師填寫：本年度健檢方案說明〕',deadline:'〔待確認〕',reimb:'〔待確認：報銷流程〕',submit:'〔待確認：報告繳交方式（建議由院所直接交付職護，勿以電子郵件寄送完整報告）〕',
+  providers:[
+   {id:'p1',name:'〔合作院所A：待公司確認〕',loc:'〔地址待提供〕',intro:'〔簡介待提供〕',link:'',packages:[{name:'〔公司補助方案〕',price:'〔待確認〕',subsidy:'〔待確認〕',items:['〔檢查項目待提供〕'],self:['〔自費加選項目待提供〕']}]},
+   {id:'p2',name:'〔合作院所B：待公司確認〕',loc:'〔地址待提供〕',intro:'〔簡介待提供〕',link:'',packages:[{name:'〔公司補助方案〕',price:'〔待確認〕',subsidy:'〔待確認〕',items:['〔檢查項目待提供〕'],self:['〔自費加選項目待提供〕']}]}
+  ]},
+ {year:2026,status:'published',intro:'〔範例年度：歷年資料瀏覽示範〕',deadline:'〔待確認〕',reimb:'〔待確認〕',submit:'〔待確認〕',
+  providers:[{id:'p1',name:'〔合作院所A：待公司確認〕',loc:'〔地址待提供〕',intro:'〔簡介待提供〕',link:'',packages:[{name:'〔公司補助方案〕',price:'〔待確認〕',subsidy:'〔待確認〕',items:['〔檢查項目待提供〕'],self:[]}]}]}
+],
+prep:['檢查前一晚10點後禁食（可少量喝白開水），以院所通知為準','攜帶健保卡與身分證件','女性避開生理期進行尿液與子宮頸抹片檢查','慢性病藥物是否照常服用，請事先詢問院所或醫師','前一天避免熬夜、飲酒與劇烈運動'],
+library:{cats:['高血壓','高血脂','糖尿病與血糖','心血管疾病預防','代謝症候群','脂肪肝','腎臟健康','肥胖與體重管理','營養與健康飲食','身體活動','睡眠健康','壓力調適','心理健康','職場人因工程','肌肉骨骼疾病','眼睛保健','癌症預防與篩檢','預防接種','傳染病防治','女性健康','戒菸','一般預防保健'],
+articles:[
+ {id:'htn',cat:'高血壓',title:'認識高血壓：量對了才算數',status:'published',pub:'2026-12-17',ver:VERIFIED,
+  what:'血壓是血液推動血管壁的壓力。長期偏高會讓心臟與血管提早老化，增加中風、心臟病與腎臟病的風險。',
+  sym:'多數人沒有症狀，所以定期量測最重要。',
+  risk:['家族史','年齡增加','吸菸、飲酒','體重過重、缺乏運動','攝取過多鹽分'],
+  ind:[{n:'正常血壓（國健署）',v:'< 120/80 mmHg'},{n:'需積極調整生活並諮詢醫師',v:'居家平均 > 130/80 mmHg（2022台灣高血壓指引）'}],
+  prev:['三低一高飲食：低油、低糖、低鹽、高纖','每天至少運動30分鐘','戒菸、限酒、拒檳榔','維持理想體重'],
+  daily:['每年至少一次「722」居家量血壓：連續7天、早晚各1次、每次量2遍取平均','量測前30分鐘避免抽菸、進食、洗澡、運動、咖啡或茶，不憋尿','量前靜坐5分鐘，量時不說話不移動'],
+  seek:'居家平均血壓持續高於130/80 mmHg，或已服藥但控制不佳時，請就醫或找職護討論。',
+  emerg:'血壓極高並伴隨劇烈頭痛、胸痛、單側無力、說話不清或視力模糊時，立即撥打119。',
+  refs:['bp','bp2'],
+  quiz:[{q:'「722」的「7」代表什麼？',o:['連續量7天','每天量7次','量7分鐘'],a:0},{q:'量血壓前多久應避免喝咖啡？',o:['5分鐘','30分鐘','不需要'],a:1}]},
+ {id:'mets',cat:'代謝症候群',title:'代謝症候群：三高加二害',status:'published',pub:'2026-12-17',ver:VERIFIED,
+  what:'代謝症候群不是單一疾病，而是一群心血管危險因子同時出現的狀態。五項指標中有三項以上異常即屬代謝症候群。',
+  sym:'通常沒有症狀；最容易看見的線索是腰圍變粗。',
+  risk:['腹部肥胖','久坐少動','高油高糖飲食','睡眠不足、壓力大'],
+  ind:[{n:'腰圍',v:'男 ≥ 90 cm、女 ≥ 80 cm'},{n:'血壓',v:'收縮壓 ≥ 130 或舒張壓 ≥ 85 mmHg'},{n:'空腹血糖',v:'≥ 100 mg/dL'},{n:'三酸甘油酯',v:'≥ 150 mg/dL'},{n:'高密度脂蛋白膽固醇',v:'男 < 40、女 < 50 mg/dL'}],
+  prev:['每週累積150分鐘中等強度身體活動','飲食低油、低糖、低鹽、高纖','規律作息、不抽菸'],
+  daily:['每月量一次腰圍：站立、平穩呼吸，皮尺繞過肚臍','把健檢報告的五項數值記下來逐年比較'],
+  seek:'五項中有三項以上異常，或任一項明顯偏高時，請諮詢職護或家醫科。',
+  emerg:'',refs:['mets','mets2'],
+  quiz:[{q:'代謝症候群要符合幾項異常？',o:['1項以上','3項以上','5項全部'],a:1}]},
+ {id:'cancer',cat:'癌症預防與篩檢',title:'政府免費癌症篩檢：你符合哪些？',status:'published',pub:'2026-12-17',ver:VERIFIED,
+  what:'篩檢的目的，是在還沒有症狀時找到癌前病變或早期癌症。國民健康署自2025年起擴大篩檢年齡與項目。',
+  sym:'早期多半沒有症狀，這正是篩檢的價值。',
+  risk:['年齡','家族史','吸菸','嚼檳榔'],
+  ind:[{n:'大腸癌',v:'45–74歲，或40–44歲且父母、子女、兄弟姊妹曾罹大腸癌：每2年1次糞便潛血檢查'},{n:'乳癌',v:'40–74歲女性：每2年1次乳房X光攝影'},{n:'子宮頸癌',v:'25–29歲女性每3年1次；30歲以上每年1次抹片（建議至少每3年1次）'},{n:'HPV檢測',v:'35、45、65歲女性當年度1次'},{n:'肺癌',v:'有家族史或重度吸菸者（20包-年以上）等條件：低劑量電腦斷層，詳細資格以國健署公告為準'}],
+  prev:['戒菸、拒檳榔','維持運動與健康體重','按時參加篩檢'],
+  daily:['用健保快易通App查詢上次篩檢時間','到國健署癌症篩檢資訊網查詢可篩檢院所'],
+  seek:'篩檢結果異常請務必回診確認；出現不明出血、體重減輕、持續腫塊時應就醫。',
+  emerg:'',refs:['cancer','cancer2'],quiz:[]},
+ {id:'cvd',cat:'心血管疾病預防',title:'心血管疾病預防：認識你的危險因子',status:'published',pub:'2026-12-17',ver:VERIFIED,
+  what:'心血管疾病包含冠狀動脈心臟病、腦中風、周邊動脈疾病與心臟衰竭。多數危險因子可以透過生活與治療改變。',
+  sym:'危險因子本身常無症狀。',
+  risk:['不可改變：年齡、性別、家族史','可改變：高血壓、膽固醇異常、糖尿病、吸菸、肥胖、缺乏運動'],
+  ind:[{n:'血壓、總膽固醇、HDL、血糖',v:'見健檢報告；可使用本站「心血管火山」試算10年風險'}],
+  prev:['戒菸是最有效的單一行動','控制血壓、血糖與血脂','規律運動與健康飲食'],
+  daily:['了解自己的四個數字：血壓、總膽固醇、HDL、血糖','依醫囑服藥，不自行停藥'],
+  seek:'10年風險屬中度以上，或任一危險因子未控制時，請找職護或醫師討論。',
+  emerg:'胸痛或胸悶超過數分鐘、冒冷汗；臉歪、手無力、說話不清（中風警訊）：立即撥打119，記下發作時間。',
+  refs:['fram','ow'],quiz:[]},
+ {id:'ergo',cat:'職場人因工程',title:'電腦作業不傷身：工作站自我檢查',status:'pending',pub:'',ver:'待驗證',
+  what:'〔草稿〕長時間電腦作業可能造成肩頸、手腕與下背不適。',sym:'〔待撰寫〕',risk:[],ind:[],prev:[],daily:[],seek:'〔待撰寫〕',emerg:'',refs:['egoguide'],quiz:[]}
+]}
+};
+</script>
+
+<script>
+{
+/* ===== 共用 ===== */
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+const clone=o=>JSON.parse(JSON.stringify(o));
+let C=LS.get('ohp.content',null);if(!C||C.version!==SEED.version)C=clone(SEED);
+window.OHP={C,LS,clone,save(){LS.set('ohp.content',OHP.C)}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ph=s=>esc(s).replace(/〔([^〕]*)〕/g,'<span class="ph" title="待公司確認的佔位內容">〔$1〕</span>');
+const $=s=>document.querySelector(s);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const toast=m=>{const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2800)};
+Object.assign(window.OHP,{esc,ph,$,today,toast});
+const KIND={law:'法定義務',guide:'行政指引・建議',co:'公司提供',pend:'待驗證',future:'尚未施行'};
+const tag=k=>`<span class="tag ${k}">${KIND[k]}</span>`;
+OHP.tag=tag;
+const refList=ids=>{const S=OHP.C.sources;const u=[...new Set(ids)].filter(i=>S[i]);if(!u.length)return'';return`<section class="refs" aria-label="參考資料"><h3>參考資料</h3><ol>${u.map(i=>{const s=S[i];return`<li><b>${esc(s.org)}</b>〈${esc(s.title)}〉<br>版本／修正：${ph(s.rev)}　最後驗證：${s.v==='待驗證'?tag('pend'):esc(s.v)}${s.note?'　'+esc(s.note):''}<br>${s.url?`<a href="${esc(s.url)}" rel="noopener" target="_blank">${esc(s.url)}</a>`:'<span class="ph">〔官方連結待補〕</span>'}</li>`}).join('')}</ol></section>`};
+OHP.refList=refList;
+
+/* ===== 手繪地標插畫（共用色盤） ===== */
+const P={oat:'#F5F0E8',ivory:'#FCFAF6',sage:'#B4C2AF',blue:'#A9BBC9',rose:'#D8B8B6',lav:'#C7C0D5',taupe:'#968C80',deep:'#657568',ink:'#454942',sand:'#E6DACA',terra:'#C98F74',amber:'#D9B77E'};
+OHP.P=P;
+const LM={
+ harbor:`<g><path d="M-30 18h60l-6 8h-48z" fill="${P.taupe}"/><path d="M-6 18V-28h12V18z" fill="${P.ivory}" stroke="${P.ink}" stroke-width="1.5"/><path d="M-6-14h12M-6 2h12" stroke="${P.rose}" stroke-width="5"/><path d="M-9-28h18l-9-10z" fill="${P.terra}"/><circle cy="-22" r="3" fill="${P.amber}" class="blink"/></g>`,
+ safety:`<g><path d="M-28 20V-6l28-18 28 18v26z" fill="${P.ivory}" stroke="${P.ink}" stroke-width="1.5"/><path d="M-10 20V4h20v16" fill="${P.deep}"/><path d="M0-24v-16" stroke="${P.ink}" stroke-width="1.5"/><path d="M0-40h14l-4 5 4 5H0z" fill="${P.sage}" class="flag"/></g>`,
+ programs:`<g>${[[-22,6,26],[0,0,36],[22,8,24]].map(([x,y,h],i)=>`<g class="sway" style="animation-delay:-${i*1.3}s;transform-origin:${x}px 20px"><path d="M${x} 20v-${h/3}" stroke="${P.taupe}" stroke-width="3"/><ellipse cx="${x}" cy="${20-h/1.6}" rx="${h/3.2}" ry="${h/2}" fill="${i==1?P.deep:P.sage}"/></g>`).join('')}<circle cx="12" cy="-6" r="4" fill="${P.lav}"/></g>`,
+ volcano:`<g><path d="M-48 24L-14-22h28L48 24z" fill="${P.terra}"/><path d="M-14-22h28l-6 9h-16z" fill="#a9705a"/><path d="M-30 4q10-6 20 0t20 0 20 0" stroke="${P.sand}" stroke-width="2" fill="none" opacity=".7"/><g class="puff" fill="${P.ivory}"><circle cx="-2" cy="-32" r="7"/><circle cx="8" cy="-42" r="9"/></g></g>`,
+ exam:`<g><path d="M-30 20V-2l12-10 12 10v22z" fill="${P.ivory}" stroke="${P.ink}" stroke-width="1.5"/><path d="M-32-1l14-13 14 13" fill="${P.blue}"/><path d="M2 20V-8l14-11 14 11v28z" fill="${P.ivory}" stroke="${P.ink}" stroke-width="1.5"/><path d="M0-7l16-14 16 14" fill="#8fa8bb"/><rect x="11" y="4" width="10" height="16" fill="${P.blue}"/><rect x="-23" y="4" width="8" height="8" fill="${P.amber}"/></g>`,
+ booking:`<g><path d="M-26 20V-10h52v30z" fill="${P.ivory}" stroke="${P.ink}" stroke-width="1.5"/><path d="M-30-10h60l-6-10h-48z" fill="${P.blue}"/><circle cy="2" r="9" fill="${P.oat}" stroke="${P.ink}" stroke-width="1.5"/><path d="M0 2V-3M0 2h5" stroke="${P.ink}" stroke-width="1.5" class="tick" style="transform-origin:0 2px"/><path d="M-40 20h14M26 20h14" stroke="${P.sage}" stroke-width="6" stroke-linecap="round"/></g>`,
+ library:`<g><path d="M-28 20V-14q14-8 28 0 14-8 28 0v34q-14-8-28 0-14-8-28 0z" fill="${P.lav}" stroke="${P.ink}" stroke-width="1.5"/><path d="M0-14v34" stroke="${P.ink}" stroke-width="1.5"/><path d="M-20-4h12M-20 4h12M8-4h12M8 4h12" stroke="${P.ivory}" stroke-width="2"/><circle cx="30" cy="-18" r="7" fill="${P.rose}" class="bob"/></g>`
+};
+OHP.LM=LM;
+const mini=(k,w=150)=>`<svg viewBox="-60 -60 120 100" width="${w}" aria-hidden="true" class="mini">${LM[k]}</svg>`;
+OHP.mini=mini;
+
+/* ===== 路由與頁首 ===== */
+const ZONES=[
+ {h:'home',n:'健康港口',d:'公告、提醒與常見問题',a:'var(--oat)',b:P.sage},
+ {h:'safety',n:'安全總部',d:'職安、職護、職醫各做什麼',a:P.sage,b:P.deep},
+ {h:'programs',n:'守護森林',d:'四大職業健康保護計畫',a:P.sage,b:P.lav},
+ {h:'volcano',n:'心血管火山',d:'十年心血管疾病風險試算',a:P.sand,b:P.terra},
+ {h:'exam',n:'健檢村',d:'年度健康檢查與方案比較',a:P.blue,b:P.ivory},
+ {h:'booking',n:'醫師諮詢站',d:'預約臨場醫師面談',a:P.blue,b:P.sage},
+ {h:'library',n:'健康圖書館',d:'衛教文章與小測驗',a:P.lav,b:P.rose}
+];
+ZONES[0].d='公告、提醒與常見問題';
+OHP.ZONES=ZONES;
+const KEY={home:'harbor',safety:'safety',programs:'programs',volcano:'volcano',exam:'exam',booking:'booking',library:'library'};
+OHP.head=(h,title,lead,extra='')=>{const z=ZONES.find(x=>x.h===h)||ZONES[0];return`
+<style>.ph-head{padding:56px 0 40px;position:relative;overflow:hidden}.ph-head .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:24px;align-items:end}
+@media(max-width:760px){.ph-head .wrap{grid-template-columns:1fr}.ph-head .mini{width:120px}}
+.ph-head .mini{justify-self:end;filter:drop-shadow(0 10px 0 #4549420d)}</style>
+<section class="ph-head"><svg class="blob" viewBox="0 0 600 400" style="right:-120px;top:-60px;width:640px" aria-hidden="true"><path d="M420 40c90 30 170 120 140 220s-160 140-270 110S80 250 110 160 330 10 420 40z" fill="${z.a}"/></svg><svg class="blob" viewBox="0 0 300 200" style="left:-60px;bottom:-80px;width:300px;opacity:.4" aria-hidden="true"><path d="M60 40c60-30 160-20 200 30s0 120-80 120S0 140 10 90 30 55 60 40z" fill="${z.b}"/></svg>
+<div class="wrap"><div><div class="kicker">${esc(z.n)}</div><h1>${title}</h1><p class="lead">${lead}</p>${extra}</div>${mini(KEY[h],220)}</div></section>`};
+const V={};OHP.V=V;
+$('#nav').innerHTML=ZONES.map(z=>`<a href="#${z.h}" data-h="${z.h}">${z.n}</a>`).join('');
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'}):null;
+function route(){
+ const h=(location.hash||'#home').slice(1),[base,arg]=h.split('--'),fn=V[base]||V.home;
+ document.querySelectorAll('#nav a').forEach(a=>{if(a.dataset.h===base)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ const m=$('#main');m.style.animation='none';m.offsetHeight;m.style.animation='';
+ m.innerHTML=fn(arg)||'';fn.after&&fn.after(arg);
+ document.querySelectorAll('[data-reveal]').forEach(el=>io?io.observe(el):el.classList.add('in'));clearTimeout(OHP._rv);OHP._rv=setTimeout(()=>document.querySelectorAll('[data-reveal]:not(.in)').forEach(el=>el.classList.add('in')),2500);
+ window.scrollTo(0,0);
+}
+OHP.route=route;
+addEventListener('hashchange',route);
+const mb=$('#motion');const calm=LS.get('ohp.calm',false);document.body.classList.toggle('calm',calm);mb.setAttribute('aria-pressed',calm);
+mb.onclick=()=>{const v=!document.body.classList.contains('calm');document.body.classList.toggle('calm',v);mb.setAttribute('aria-pressed',v);LS.set('ohp.calm',v)};
+$('#q').addEventListener('keydown',e=>{if(e.key==='Enter'){OHP.query=e.target.value.trim();if(location.hash==='#search')route();else location.hash='#search'}});
+
+/* ===== 首頁：健康港口 ===== */
+const pub=a=>a.status==='published';
+const SPOTS=[['programs',215,205,'守護森林','四大保護計畫'],['safety',350,262,'安全總部','誰負責什麼'],['volcano',478,158,'心血管火山','風險試算'],['exam',612,258,'健檢村','年度健檢'],['booking',492,362,'醫師諮詢站','預約面談'],['library',668,366,'健康圖書館','衛教文章'],['harbor',190,372,'健康港口','公告與問答']];
+OHP.islandSVG=()=>`<svg class="isle" viewBox="0 0 860 520" role="img" aria-labelledby="isleT isleD"><title id="isleT">員工健康島地圖</title><desc id="isleD">一座被淺藍海水環繞的綠色島嶼，島上有港口燈塔、安全總部、守護森林、心血管火山、健檢村、醫師諮詢站與健康圖書館，點選地標可前往各服務。</desc>
+ <g class="cloud c1" fill="${P.ivory}"><ellipse cx="140" cy="70" rx="56" ry="18"/><ellipse cx="170" cy="58" rx="34" ry="18"/></g>
+ <g class="cloud c2" fill="${P.ivory}" opacity=".9"><ellipse cx="700" cy="90" rx="60" ry="16"/><ellipse cx="730" cy="78" rx="30" ry="15"/></g>
+ <path d="M40 330C30 210 170 110 330 105c110-50 300-50 400 20 110 70 120 210 50 290-70 70-250 80-400 70-160 10-330-10-340-155z" fill="${P.blue}" opacity=".55"/>
+ <g class="ripple" stroke="${P.ivory}" stroke-width="2" fill="none" stroke-linecap="round" opacity=".8"><path d="M70 300q20-8 40 0"/><path d="M760 230q20-8 40 0"/><path d="M300 470q20-8 40 0"/><path d="M600 455q24-9 48 0"/></g>
+ <path d="M118 340c-20-90 60-180 190-190 80-55 250-70 360-20 100 40 140 150 100 230-40 80-170 100-300 92-140 8-320 0-350-112z" fill="${P.sand}"/>
+ <path d="M140 335c-16-80 54-160 172-170 76-50 230-62 330-16 90 36 124 136 90 206-36 70-156 88-276 80-130 8-292-2-316-100z" fill="${P.sage}"/>
+ <path d="M260 250c40-30 120-36 170-10M520 300c40-20 110-16 150 10M200 300c30-14 70-12 96 4" stroke="${P.deep}" stroke-width="2" fill="none" opacity=".35" stroke-linecap="round"/>
+ <path d="M190 372C260 340 330 300 350 262S440 190 478 158M350 262C420 300 470 330 492 362M478 158C540 190 600 220 612 258S650 330 668 366" stroke="${P.ivory}" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" fill="none" opacity=".9"/>
+ ${[[300,180],[560,200],[420,330],[700,300],[260,310]].map(([x,y],i)=>`<g class="sway" style="transform-origin:${x}px ${y+8}px;animation-delay:-${i}s"><path d="M${x} ${y+8}v-8" stroke="${P.taupe}" stroke-width="2"/><circle cx="${x}" cy="${y-4}" r="7" fill="${P.deep}" opacity=".75"/></g>`).join('')}
+ ${SPOTS.map(([h,x,y,t,s])=>`<a href="#${h==='harbor'?'home':h}" class="spot" aria-label="${t}：${s}"><g transform="translate(${x} ${y})"><ellipse cy="24" rx="40" ry="7" fill="${P.ink}" opacity=".08"/><g class="lift">${LM[h]}</g>
+  <path d="M0 30v16" stroke="${P.taupe}" stroke-width="1"/><text y="66" text-anchor="middle" class="cap">${t}</text><text y="84" text-anchor="middle" class="sub">${s}</text></g></a>`).join('')}
+</svg>`;
+V.home=()=>{
+ const c=OHP.C,m=new Date().getMonth()+1;
+ const sea=c.seasonal.find(s=>s.m.includes(m))||c.seasonal[0];
+ const ann=c.announcements.filter(pub).sort((a,b)=>(b.pin?1:0)-(a.pin?1:0)||b.date.localeCompare(a.date));
+ const ex=c.exams.filter(pub).sort((a,b)=>b.year-a.year)[0];
+ const ses=OHP.upcoming?OHP.upcoming().slice(0,3):[];
+ const arts=c.library.articles.filter(pub).slice(0,3);
+ const n=c.site.nurse;
+ return`
+<style>
+.hero{padding:40px 0 10px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:8px;align-items:center}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(36px,5.6vw,60px);line-height:1.12}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,${P.sage} 62% 88%,transparent 88%)}
+.isle{width:100%;height:auto;display:block;overflow:visible}
+@media(max-width:600px){.isle .cap{font-size:30px}.isle .sub{display:none}}.isle .cap{font:700 16px "Noto Serif TC",serif;fill:${P.ink};letter-spacing:.06em}.isle .sub{font:400 12px "Noto Sans TC",sans-serif;fill:#5f6359}
+.isle .spot .lift{transition:transform .45s cubic-bezier(.3,1.6,.5,1)}.isle .spot:hover .lift,.isle .spot:focus-visible .lift{transform:translateY(-8px) scale(1.06)}
+.isle .spot:focus{outline:none}.isle .spot:focus-visible .cap{text-decoration:underline;text-decoration-thickness:2px}
+.cloud{animation:drift 38s linear infinite alternate}.c2{animation-duration:46s}@keyframes drift{to{transform:translateX(60px)}}
+.ripple path{stroke-dasharray:60;animation:flow 6s ease-in-out infinite}@keyframes flow{50%{stroke-dashoffset:30;opacity:.3}}
+.sway{animation:sway 5s ease-in-out infinite}@keyframes sway{50%{transform:rotate(3deg)}}
+.puff{animation:puff 6s ease-in-out infinite}@keyframes puff{50%{transform:translateY(-5px);opacity:.6}}
+.flag{animation:flag 3s ease-in-out infinite;transform-origin:0 -40px}@keyframes flag{50%{transform:scaleX(.8)}}
+.blink{animation:blink 4s steps(2) infinite}@keyframes blink{50%{opacity:.3}}
+.bob{animation:bob 4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-4px)}}
+.tick{animation:tick 8s linear infinite}@keyframes tick{to{transform:rotate(360deg)}}
+.strip{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,4fr);gap:0;border-top:1px solid var(--taupe);border-bottom:1px solid var(--taupe)}
+.strip>div{padding:26px 28px;border-inline-start:1px solid var(--line)}.strip>div:first-child{border:0;padding-inline-start:0}
+@media(max-width:860px){.strip{grid-template-columns:1fr}.strip>div{border:0;border-top:1px solid var(--line);padding-inline:0}}
+.season{font:700 26px/1.35 "Noto Serif TC",serif}
+.ann{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr);gap:32px}@media(max-width:760px){.ann{grid-template-columns:1fr}}
+.date{font-size:13px;color:var(--mute);font-weight:400}
+.places{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:28px 24px}
+.places a{grid-column:span 2;display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;text-decoration:none;color:var(--ink);padding:10px 0;border-bottom:1px solid var(--line)}
+.places a:nth-child(1),.places a:nth-child(4){grid-column:span 4}.places a:nth-child(5),.places a:nth-child(6){grid-column:span 3}
+.places a:hover h3{color:var(--deep)}.places a:hover .mini{transform:translateY(-4px) rotate(-2deg)}.places .mini{transition:transform .4s}
+.places h3{margin:0;font-size:19px}.places span{font-size:14px;color:var(--mute)}
+@media(max-width:860px){.places{grid-template-columns:1fr}.places a,.places a:nth-child(n){grid-column:auto}}
+.feat{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:32px}@media(max-width:760px){.feat{grid-template-columns:1fr}}
+.feat a{text-decoration:none;color:var(--ink);display:block;padding:16px 0;border-bottom:1px solid var(--line)}.feat a:first-child{grid-row:span 2;background:color-mix(in srgb,var(--lav) 45%,var(--ivory));padding:32px;border-radius:2px 40px 2px 40px;border:0}
+.feat a:first-child h3{font-size:28px}.feat a:hover h3{color:var(--deep)}
+</style>
+<section class="hero"><svg class="blob" viewBox="0 0 600 400" style="left:-200px;top:-80px;width:700px;opacity:.35" aria-hidden="true"><path d="M420 40c90 30 170 120 140 220s-160 140-270 110S80 250 110 160 330 10 420 40z" fill="${P.sage}"/></svg><div class="wrap">
+ <div><div class="kicker">Hyve Solutions Taiwan・員工健康服務</div><h1>歡迎來到<br><em>員工健康島</em></h1><p class="lead">看懂健檢、預約醫師、了解自己在職場上有哪些健康保障。沿著小路，挑一個地標開始逛。</p>
+ <div class="row" style="margin-top:20px"><a class="btn" href="#volcano">試算心血管風險</a><a class="btn ghost" href="#booking">預約醫師諮詢</a></div></div>
+ ${OHP.islandSVG()}
+</div></section>
+<section class="band" style="padding-top:24px"><div class="wrap"><div class="strip" data-reveal>
+ <div><div class="kicker">本季提醒</div><p class="season">${esc(sea.t)}</p><p>${esc(sea.d)}</p></div>
+ <div><div class="kicker">近期醫師諮詢</div>${ses.length?ses.map(s=>`<p style="margin:0 0 6px"><b>${esc(s.date)}</b>　${esc(s.start)} 起・尚餘 ${s.left} 位</p>`).join(''):'<p>目前沒有開放中的場次。</p>'}<a href="#booking">查看所有場次</a></div>
+ <div><div class="kicker">找職護聊聊</div><p style="margin:0">${ph(n.name)}<br>分機 ${ph(n.ext)}<br>${ph(n.email)}<br>${ph(n.room)}・${ph(n.hours)}</p></div>
+</div></div></section>
+<section class="band ivory"><div class="wrap ann">
+ <div data-reveal><div class="kicker">港口公告</div><h2>最新消息</h2>${ex?`<p class="hand">${ex.year} 年度健檢：截止 ${ph(ex.deadline)}</p><a href="#exam">前往健檢村</a>`:''}</div>
+ <div data-reveal>${ann.length?ann.map(a=>`<details ${a.pin?'open':''}><summary><span>${a.pin?tag('co').replace('公司提供','置頂')+' ':''}${esc(a.title)}　<span class="date">${esc(a.date)}</span></span></summary><p>${ph(a.body)}</p></details>`).join(''):'<p>目前沒有公告。</p>'}</div>
+</div></section>
+<section class="band"><div class="wrap">
+ <div data-reveal style="max-width:40em"><div class="kicker">島上地圖</div><h2>六個地方，各自照顧你的一部分</h2></div>
+ <div class="places" style="margin-top:28px" data-reveal>${ZONES.slice(1).map(z=>`<a href="#${z.h}">${mini(KEY[z.h],96)}<div><h3>${z.n}</h3><span>${z.d}</span></div></a>`).join('')}</div>
+</div></section>
+<section class="band ivory"><div class="wrap">
+ <div class="kicker" data-reveal>圖書館精選</div>
+ <div class="feat" data-reveal>${arts.map(a=>`<a href="#article--${a.id}"><span class="tag">${esc(a.cat)}</span><h3>${esc(a.title)}</h3><span style="color:var(--mute)">${esc(a.what.slice(0,60))}…</span></a>`).join('')}</div>
+</div></section>
+<section class="band"><div class="wrap ann">
+ <div data-reveal><div class="kicker">常見問題</div><h2>大家常問</h2><p class="hand">問職護不會被記點，放心問。</p></div>
+ <div data-reveal>${c.faq.map(f=>`<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}${refList(['lhp','mat'])}</div>
+</div></section>`};
+
+/* ===== 安全總部 ===== */
+V.safety=()=>{const c=OHP.C;return`
+<style>.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1.5px solid ${P.deep}}@media(max-width:860px){.who{grid-template-columns:1fr}}
+.who>div{padding:28px 26px 20px;border-inline-start:1px solid var(--line)}.who>div:first-child{border:0;padding-inline-start:0}@media(max-width:860px){.who>div{border:0;border-bottom:1px solid var(--line);padding-inline:0}}
+.who .num{font:900 64px/1 "Noto Serif TC";color:${P.sage}}
+.route{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}@media(max-width:760px){.route{grid-template-columns:1fr}}
+.route div{background:var(--ivory);padding:22px;border-radius:2px 24px 2px 24px;position:relative}.route div:nth-child(2){margin-top:28px}.route div:nth-child(3){margin-top:56px}@media(max-width:760px){.route div:nth-child(n){margin-top:0}}
+.route b{display:block;font:700 20px "Noto Serif TC";margin-bottom:6px}.route em{font-style:normal;color:var(--deep);font-weight:700}</style>
+${OHP.head('safety','誰在照顧<br>你的職場健康？','職安人員、職護與職醫各有分工。看看遇到什麼狀況該找誰，以及哪些是法律規定、哪些是公司額外提供的。')}
+<section class="band" style="padding-top:20px"><div class="wrap">
+ <div class="kicker" data-reveal>該找誰</div>
+ <div class="route" data-reveal>
+  <div><b>現場有危險</b>機台異常、化學品外洩、跌倒受傷 → <em>職安人員</em><br><small>受傷嚴重時先撥 119 並通報主管</small></div>
+  <div><b>健康有疑問</b>看不懂健檢、身體不適、懷孕、壓力大 → <em>職護</em></div>
+  <div><b>需要專業評估</b>工作是否影響健康、復工、過勞面談 → 由職護安排 <em>職醫</em></div>
+ </div>
+</div></section>
+<section class="band ivory"><div class="wrap">
+ <h2 data-reveal>三種角色</h2>
+ <div class="who" data-reveal>${c.services.map((s,i)=>`<div><div class="num">${['安','護','醫'][i]}</div><h3>${esc(s.who)}</h3>${tag(s.k)}<ul>${s.duty.map(d=>`<li>${esc(d)}</li>`).join('')}</ul><p><b>什麼時候找：</b>${esc(s.when)}</p><p style="font-size:14px;color:var(--mute)">依據：${esc(s.law)}</p></div>`).join('')}</div>
+</div></section>
+<section class="band"><div class="wrap">
+ <h2 data-reveal>法律怎麼規定</h2>
+ <table class="stack" data-reveal><thead><tr><th>規定</th><th>性質</th><th>說明</th></tr></thead><tbody>${c.legalHS.map(l=>`<tr><td><b>${esc(l.t)}</b></td><td>${tag(l.k)}</td><td>${esc(l.x)}</td></tr>`).join('')}</tbody></table>
+ <div class="note">本公司適用哪一級配置，取決於勞工人數與作業性質：${ph(c.site.headcount)}</div>
+ <div class="ann" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:40px;margin-top:40px">
+  <div data-reveal><h3>公司額外提供的服務</h3><p>${tag('co')}以下為公司自願提供、非法定義務的服務：</p><p><span class="ph">〔待公司確認：例如高於法定的健檢補助、員工協助方案、到廠疫苗接種〕</span></p></div>
+  <div data-reveal><h3>你的隱私</h3><ul><li>健康資料的蒐集、處理與利用，須遵守職安法、《勞工健康保護規則》與《個人資料保護法》（勞工健康保護規則第24條第5項）。</li><li>健檢結果交付你本人；由醫護人員或指定專人保存管理（第24條）。</li><li>不提供健康資料或未書面同意，仍可接受部分健康服務（第10條第2項）。</li><li>離職後可申請自己的健檢資料，超過保存年限者除外（第26條）。</li></ul></div>
+ </div>
+ ${refList(['osha','lhp','pdpa'])}
+</div></section>`};
+
+/* ===== 守護森林 ===== */
+V.programs=arg=>{const ps=OHP.C.programs;const p=ps.find(x=>x.id===arg)||ps[0];return`
+<style>.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--taupe)}@media(max-width:760px){.tabs{grid-template-columns:1fr 1fr}}
+.tabs a{padding:16px 14px 14px;text-decoration:none;color:var(--mute);position:relative;font-size:15px}.tabs a b{display:block;font:700 18px "Noto Serif TC";color:var(--ink);margin-bottom:4px}
+.tabs a[aria-current]{background:color-mix(in srgb,${P.lav} 40%,var(--ivory));border-radius:2px 20px 0 0}.tabs a[aria-current]::after{content:"";position:absolute;left:14px;right:14px;bottom:-1px;height:3px;background:${P.deep}}
+.steps{display:flex;flex-wrap:wrap;margin:16px 0 8px;padding:0;counter-reset:s;gap:0}
+.steps li{list-style:none;flex:1 1 150px;position:relative;padding:44px 14px 10px 0;font-size:15px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:46% 54% 50% 50%;background:${P.sage};text-align:center;line-height:32px;font:700 16px/32px "Noto Serif TC";color:#2f352e}
+.steps li::after{content:"";position:absolute;left:38px;right:8px;top:16px;border-top:1.5px dashed ${P.taupe}}.steps li:last-child::after{display:none}
+.split{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px}@media(max-width:860px){.split{grid-template-columns:1fr}}
+.scene{background:color-mix(in srgb,${P.lav} 55%,var(--ivory));padding:28px;border-radius:40px 4px 40px 4px}
+.scene h3{font-size:22px}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px 40px}
+.duo>div{padding:18px 0;border-top:1px solid var(--line)}
+.cover{border-inline-start:3px solid ${P.sage};padding-inline-start:18px}.cover.ex{border-color:#b98f8c}</style>
+${OHP.head('programs','四大職業健康<br>保護計畫','這些是法律要求公司主動照顧同仁的機制。被邀請參加評估或面談，是預防性的保護，不是考核或懲處。')}
+<section class="band" style="padding-top:10px"><div class="wrap">
+ <nav class="tabs" aria-label="四大計畫">${ps.map(x=>`<a href="#programs--${x.id}" ${x.id===p.id?'aria-current="page"':''}><b>${esc(x.name.replace('計畫',''))}</b>${esc(x.short)}</a>`).join('')}</nav>
+ <div class="split" style="margin-top:40px">
+  <div data-reveal><h2>${esc(p.name)}</h2><p style="font-size:19px">${esc(p.what)}</p><h3>為什麼需要</h3><p>${esc(p.why)}</p></div>
+  <div class="scene" data-reveal><div class="kicker">職場小故事・虛構情境</div><h3>${esc(p.scene.t.replace('情境：',''))}</h3><p style="margin:0">${esc(p.scene.d)}</p></div>
+ </div>
+ <h3 style="margin-top:36px" data-reveal>流程一覽</h3><ol class="steps" data-reveal>${p.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
+ <div class="duo" style="margin-top:20px" data-reveal>
+  <div class="cover"><h3>計畫涵蓋誰</h3><p>${esc(p.covered)}</p></div>
+  <div class="cover ex"><h3>誰會被邀請個別評估</h3><p>${esc(p.extra)}</p><p style="font-size:14px;color:var(--mute)">「涵蓋」代表你受這個計畫保護；只有符合篩選條件的人，才會被邀請做個別評估或追蹤。</p></div>
+ </div>
+</div></section>
+<section class="band ivory"><div class="wrap">
+ <h2 data-reveal>相關法規</h2>
+ <table class="stack" data-reveal><thead><tr><th>依據</th><th>性質</th><th>重點</th></tr></thead><tbody>${p.laws.map(l=>`<tr><td><b>${esc(l.t)}</b></td><td>${tag(l.k)}${OHP.C.sources[l.s]?.v==='待驗證'?tag('pend'):''}</td><td>${esc(l.x)}</td></tr>`).join('')}</tbody></table>
+ <div class="duo" style="margin-top:32px" data-reveal>
+  <div><h3>你可以做的</h3><ul>${p.emp.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+  <div><h3>雇主的責任</h3><ul>${p.er.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+  <div><h3>職護與醫師的角色</h3><ul>${p.hs.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+  <div><h3>可能的預防措施</h3><ul>${p.measures.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+ </div>
+</div></section>
+<section class="band"><div class="wrap" style="max-width:900px">
+ <details open><summary>追蹤與健康管理</summary><p>${esc(p.follow)}</p></details>
+ <details open><summary>什麼時候該求助</summary><p>${esc(p.seek)}</p></details>
+ ${p.id==='over'?`<div class="note" style="margin-top:28px">${OHP.overMatrix()}</div>`:''}
+ <div class="note">本公司的計畫書、適用門檻與窗口：<span class="ph">〔待公司提供〕</span></div>
+ ${refList(p.laws.map(l=>l.s))}
+</div></section>`};
+const RISKC=['var(--r0)','var(--r1)','var(--r2)','var(--r3)'];OHP.RISKC=RISKC;
+OHP.overMatrix=()=>{const L=['低負荷','中負荷','高負荷'],R=['<10%','10–20%','≥20%'],lv=v=>v===0?['低度',RISKC[0]]:v<3?['中度',RISKC[1]]:['高度',RISKC[2]];
+ return`<h3>風險矩陣：心血管風險 × 工作負荷</h3><div class="scroll"><table><thead><tr><th>10年心血管風險＼工作負荷</th>${L.map(l=>`<th>${l}</th>`).join('')}</tr></thead><tbody>${R.map((r,i)=>`<tr><td>${r}</td>${[0,1,2].map(j=>{const[t,c]=lv(i+j);return`<td style="color:${c};font-weight:700">${t}（${i+j}）</td>`}).join('')}</tr>`).join('')}</tbody></table></div><p style="font-size:14px">${tag('guide')}0＝低度風險，原則上不需諮詢；1–2＝中度，由健康服務人員提供諮詢；3–4＝高度，由醫師提供諮詢與指導。（異常工作負荷促發疾病預防指引）</p>`};
+}
+</script>
+<script>
+{
+const {esc,ph,$,today,toast,tag,refList,V,LS}=OHP;
+
+/* ===== 心血管火山：Framingham 2008 General CVD（D'Agostino et al., Circulation 2008） ===== */
+const FR={ // 係數：PubMed Central 表格與 MSD Manuals 交叉核對（2026-12-17）
+ M:{age:3.06117,tc:1.12370,hdl:-0.93263,sbpU:1.93303,sbpT:1.99881,smk:0.65451,dm:0.57367,mean:23.9802,s0:0.88936},
+ F:{age:2.32888,tc:1.20904,hdl:-0.70833,sbpU:2.76157,sbpT:2.82263,smk:0.52873,dm:0.69154,mean:26.1931,s0:0.95012}};
+function framingham(sex,age,tc,hdl,sbp,trt,smk,dm){const k=FR[sex];const L=Math.log;
+ const s=k.age*L(age)+k.tc*L(tc)+k.hdl*L(hdl)+(trt?k.sbpT:k.sbpU)*L(sbp)+(smk?k.smk:0)+(dm?k.dm:0);
+ return 1-Math.pow(k.s0,Math.exp(s-k.mean))}
+OHP.framingham=framingham;
+const LEVEL=[{max:10,n:'低度風險',c:'var(--r0)',d:'火山很平靜。持續保持健康生活習慣。'},{max:20,n:'中度風險',c:'var(--r1)',d:'地底的岩漿開始活動。危險因子正在累積，現在調整效果最好。'},{max:30,n:'高度風險',c:'var(--r2)',d:'火山口冒出煙霧。建議與職護或醫師討論如何降低風險。'},{max:Infinity,n:'極高風險',c:'var(--r3)',d:'火山活動明顯。請盡快與醫師討論檢查與治療計畫。'}];
+const lvOf=p=>LEVEL.findIndex(l=>p<l.max);
+OHP.lvOf=lvOf;
+const volcano=lv=>{const g=lv<0?0:lv,sky=['#EFE6D8','#EADDCB','#E4D2BE','#DCC5AE'][g];return`<svg viewBox="0 0 420 300" class="vol" role="img" aria-label="${lv<0?'尚未計算的火山插畫':LEVEL[lv].n+'的火山示意插畫'}">
+ <defs><radialGradient id="mg"><stop offset="0" stop-color="#D9B77E"/><stop offset="1" stop-color="#C98F74" stop-opacity="0"/></radialGradient></defs>
+ <rect width="420" height="300" fill="${sky}"/>
+ <g class="cloud" fill="#FCFAF6" opacity=".9"><ellipse cx="80" cy="60" rx="40" ry="12"/><ellipse cx="340" cy="44" rx="34" ry="10"/></g>
+ <path d="M0 214 Q210 196 420 214 V300 H0Z" fill="#968C80"/>
+ <path d="M0 236 Q210 222 420 238 V300 H0Z" fill="#7d746a"/>
+ <ellipse cx="210" cy="268" rx="${44+g*30}" ry="${12+g*6}" fill="url(#mg)" opacity="${lv<0?0:.3+g*.22}" class="${g?'pulse':''}"/>
+ <path d="M210 266 C206 236 214 196 210 120" stroke="#C98F74" stroke-width="${g*3}" opacity="${g>0?.75:0}" fill="none" stroke-linecap="round"/>
+ <path d="M50 216 C110 170 150 120 176 98 H244 C270 120 310 170 370 216 Z" fill="#B98E7B"/>
+ <path d="M90 200 C130 176 160 150 180 130 M330 200 C300 180 270 156 250 134" stroke="#a9705a" stroke-width="2" fill="none" opacity=".5"/>
+ <path d="M176 98 H244 L234 110 H186 Z" fill="${g>=2?'#C98F74':'#8a6a5a'}"/>
+ ${g>=3?'<path d="M196 108 q-8 36 -26 70 M224 108 q10 32 24 62" stroke="#D9B77E" stroke-width="5" fill="none" stroke-linecap="round" class="pulse"/>':''}
+ <g class="puff" fill="#FCFAF6" opacity=".85">${[...Array(g>=2?g+1:g)].map((_,i)=>`<circle cx="${204+i*12}" cy="${84-i*16}" r="${9+i*3}"/>`).join('')}</g>
+ ${[[70,206],[96,212],[330,208],[356,214]].map(([x,y],i)=>`<g class="sway" style="transform-origin:${x}px ${y}px;animation-delay:-${i}s"><path d="M${x} ${y}v-10" stroke="#657568" stroke-width="2"/><ellipse cx="${x}" cy="${y-16}" rx="7" ry="10" fill="#B4C2AF"/></g>`).join('')}
+</svg>`};
+V.volcano=()=>`
+<style>.vgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px}@media(max-width:860px){.vgrid{grid-template-columns:1fr}}
+.vol{width:100%;border-radius:18px;display:block}.pulse{animation:pulse 3s ease-in-out infinite}@keyframes pulse{50%{opacity:.4}}
+.big{font-size:56px;font-weight:900;line-height:1}.fx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.bar{height:14px;border-radius:7px;background:linear-gradient(90deg,var(--r0) 0 25%,var(--r1) 25% 50%,var(--r2) 50% 75%,var(--r3) 75%);position:relative;margin:10px 0 28px;opacity:.85}.bar i{position:absolute;top:-6px;width:4px;height:26px;background:var(--ink);border-radius:2px}
+.bar span{position:absolute;top:18px;font-size:12px;color:var(--mute);transform:translateX(-50%)}</style>
+${OHP.head('volcano','你的心血管<br>火山有多平靜？','火山代表危險因子的累積：因子越多，地底的岩漿越活躍。這是十年機率的估計，不代表一定會發生，也不代表事件即將發生。')}
+<section class="band"><div class="wrap vgrid">
+ <form id="cf" class="card" novalidate>
+  <h2>輸入你的數值</h2>
+  <p style="font-size:14px;color:var(--mute)">所有計算只在你的瀏覽器中進行，不會傳送或儲存。可參考最近一次健檢報告。</p>
+  <div class="row"><div style="flex:1 1 140px"><label for="c-sex">生理性別</label><select id="c-sex"><option value="">請選擇</option><option value="M">男</option><option value="F">女</option></select></div>
+  <div style="flex:1 1 140px"><label for="c-age">年齡（30–74歲）</label><input id="c-age" type="number" inputmode="numeric" min="30" max="74"></div></div>
+  <div class="row"><div style="flex:1 1 140px"><label for="c-unit">膽固醇單位</label><select id="c-unit"><option value="mg">mg/dL</option><option value="mmol">mmol/L</option></select></div>
+  <div style="flex:1 1 140px"><label for="c-sbp">收縮壓（mmHg）</label><input id="c-sbp" type="number" inputmode="numeric"></div></div>
+  <div class="row"><div style="flex:1 1 140px"><label for="c-tc">總膽固醇</label><input id="c-tc" type="number" inputmode="decimal" step="any"></div>
+  <div style="flex:1 1 140px"><label for="c-hdl">高密度脂蛋白膽固醇（HDL）</label><input id="c-hdl" type="number" inputmode="decimal" step="any"></div></div>
+  ${[['c-trt','目前正在服用降血壓藥'],['c-smk','目前有吸菸'],['c-dm','有糖尿病'],['c-cvd','曾被診斷心血管疾病（心肌梗塞、心絞痛、中風、周邊動脈疾病、心臟衰竭）']].map(([i,t])=>`<label style="display:flex;gap:10px;align-items:center;min-height:44px"><input id="${i}" type="checkbox" style="width:22px;height:22px">${t}</label>`).join('')}
+  <div id="cerr" role="alert" style="color:var(--terra);font-weight:700"></div>
+  <div class="row" style="margin-top:12px"><button class="btn terra" type="submit">計算風險</button><button class="btn ghost" type="reset">清除</button></div>
+ </form>
+ <div><div id="vv">${volcano(-1)}</div><div id="cres" aria-live="polite"></div></div>
+</div></section>
+<section class="band sand"><div class="wrap">
+ <details><summary>計算方法與限制</summary>
+  <p><b>模型：</b>Framingham Heart Study 一般心血管疾病（General CVD）10年風險方程式（D'Agostino 等，Circulation 2008）。勞動部《異常工作負荷促發疾病預防指引》建議以 Framingham 風險評分或 WHO/ISH 風險圖評估10年心血管風險，本站採用其中的 Framingham 2008 版本。</p>
+  <p><b>預測結果：</b>10年內第一次發生心血管疾病，包括冠狀動脈心臟病、腦中風、周邊動脈疾病及心臟衰竭。</p>
+  <p><b>適用對象：</b>30–74歲、尚未被診斷心血管疾病者。範圍外不提供計算。</p>
+  <p><b>公式：</b>風險 = 1 − S₀^exp(Σβx − 平均值)。男性 S₀=0.88936、平均值=23.9802；女性 S₀=0.95012、平均值=26.1931。變項取自然對數：年齡、總膽固醇、HDL、收縮壓（依是否服藥使用不同係數），吸菸與糖尿病為 0/1。</p>
+  <div class="scroll"><table><thead><tr><th>變項</th><th>男性 β</th><th>女性 β</th></tr></thead><tbody>
+   ${[['ln 年齡','age'],['ln 總膽固醇','tc'],['ln HDL','hdl'],['ln 收縮壓（未服藥）','sbpU'],['ln 收縮壓（服藥中）','sbpT'],['吸菸','smk'],['糖尿病','dm']].map(([n,k])=>`<tr><td>${n}</td><td>${FR.M[k]}</td><td>${FR.F[k]}</td></tr>`).join('')}</tbody></table></div>
+  <p><b>風險分級：</b>依勞動部指引：&lt;10% 低度、10–20% 中度、20–30% 高度、≥30% 極高。本站將邊界值歸入較高一級（例如 10.0% 為中度）。${tag('guide')}</p>
+  <p><b>限制：</b>模型建立於美國 Framingham 世代（白人為主），用於台灣族群可能高估或低估風險；未納入家族史、腎臟病、腰圍等因子；不適用於已有心血管疾病、家族性高膽固醇血症或懷孕者。輸入範圍檢查（總膽固醇 100–400 mg/dL、HDL 20–120 mg/dL、收縮壓 90–220 mmHg）為資料合理性把關，並非原始研究的驗證範圍。</p>
+ </details>
+ <div class="note warn"><b>醫療聲明：</b>本工具為衛教篩檢工具，結果為統計估計，不能取代醫師診斷或治療建議。若有任何不適症狀，請就醫。</div>
+ ${refList(['fram','framcoef','msd','ow'])}
+</div></section>`;
+V.volcano.after=()=>{
+ const f=$('#cf'),g=i=>$('#'+i);
+ f.addEventListener('reset',()=>setTimeout(()=>{$('#vv').innerHTML=volcano(-1);$('#cres').innerHTML='';$('#cerr').textContent=''}));
+ f.addEventListener('submit',e=>{e.preventDefault();const err=$('#cerr');err.textContent='';
+  const sex=g('c-sex').value,age=+g('c-age').value,mm=g('c-unit').value==='mmol'?38.67:1;
+  let tc=+g('c-tc').value*mm,hdl=+g('c-hdl').value*mm,sbp=+g('c-sbp').value;
+  const trt=g('c-trt').checked,smk=g('c-smk').checked,dm=g('c-dm').checked;
+  if(g('c-cvd').checked){$('#vv').innerHTML=volcano(-1);$('#cres').innerHTML='<div class="note warn"><h3>此工具不適用</h3><p>已有心血管疾病的人，風險評估與治療目標需由醫師個別判斷，請與主治醫師或職護討論。</p></div>';return}
+  if(!sex||!g('c-age').value||!g('c-tc').value||!g('c-hdl').value||!g('c-sbp').value){err.textContent='請填寫所有欄位。';return}
+  if(!(age>=30&&age<=74)){$('#vv').innerHTML=volcano(-1);$('#cres').innerHTML='<div class="note warn"><h3>年齡超出模型適用範圍</h3><p>Framingham 2008 模型只驗證於30–74歲，因此不提供計算。若想了解自己的心血管健康，歡迎找職護討論。</p></div>';return}
+  if(tc<100||tc>400||hdl<20||hdl>120||sbp<90||sbp>220||hdl>=tc){err.textContent='數值似乎不合理，請確認單位與數字（總膽固醇 100–400、HDL 20–120 mg/dL、收縮壓 90–220 mmHg）。';return}
+  const p=framingham(sex,age,tc,hdl,sbp,trt,smk,dm)*100,lv=lvOf(p),L=LEVEL[lv];
+  $('#vv').innerHTML=volcano(lv);
+  const mod=[],non=[`年齡 ${age} 歲`,`生理性別：${sex==='M'?'男':'女'}`];
+  if(smk)mod.push(['吸菸','戒菸是降低風險最有效的單一行動。可撥打戒菸專線0800-636363，或找職護轉介戒菸門診。']);
+  if(sbp>=130||trt)mod.push(['血壓',`收縮壓 ${sbp} mmHg${trt?'（服藥中）':''}。依722原則在家量血壓，與醫師討論控制目標。`]);
+  if(tc>=200||hdl<(sex==='M'?40:50))mod.push(['血脂','總膽固醇或HDL不理想。減少飽和脂肪、增加蔬菜與全穀、規律運動；是否需要用藥請與醫師討論。']);
+  if(dm)mod.push(['糖尿病','依醫囑控制血糖並定期追蹤糖化血色素。']);
+  const pos=Math.min(p,40)/40*100;
+  $('#cres').innerHTML=`<div class="card" style="border-top:5px solid ${L.c};margin-top:16px">
+   <p style="margin:0;color:var(--mute)">估計10年內發生心血管疾病的機率</p><div class="big" style="color:${L.c}">${p.toFixed(1)}%</div>
+   <p><b style="color:${L.c}">${L.n}</b>：${L.d}</p>
+   <div class="bar" aria-hidden="true"><i style="left:${pos}%"></i><span style="left:25%">10%</span><span style="left:50%">20%</span><span style="left:75%">30%</span></div>
+   <p style="font-size:14px">意思是：在100位條件和你相似的人當中，約有 ${Math.round(p)} 位可能在10年內發生心血管疾病；其餘約 ${100-Math.round(p)} 位不會。</p>
+   <div class="fx"><div><h3>可改變的因子</h3>${mod.length?'<ul>'+mod.map(m=>`<li><b>${m[0]}</b>：${m[1]}</li>`).join('')+'</ul>':'<p>輸入的可改變因子目前在理想範圍，繼續保持！</p>'}</div>
+   <div><h3>不可改變的因子</h3><ul>${non.map(x=>`<li>${x}</li>`).join('')}<li>家族史（本模型未納入）</li></ul></div></div>
+   <h3>建議</h3><ul><li>維持每週150分鐘中等強度身體活動</li><li>三低一高飲食：低油、低糖、低鹽、高纖</li>${lv>=1?'<li>建議帶著健檢報告找職護討論，必要時安排醫師面談</li>':''}${lv>=2?'<li>建議近期就醫，與醫師討論危險因子的檢查與治療</li>':''}</ul>
+   <h3>什麼時候要立刻就醫</h3><p>胸痛或胸悶持續數分鐘、冒冷汗、喘不過氣；臉歪嘴斜、單側手腳無力、說話不清：<b>立即撥打119</b>。</p>
+   <p style="font-size:14px;color:var(--mute)">這是根據統計模型的估計，不是診斷。</p></div>`;
+ });
+};
+
+/* ===== 健檢村 ===== */
+V.exam=arg=>{const c=OHP.C,ys=c.exams.filter(e=>e.status==='published').sort((a,b)=>b.year-a.year);const e=ys.find(x=>String(x.year)===arg)||ys[0];
+ return`<style>.cmp td,.cmp th{min-width:160px}.cmp thead th{font:700 16px "Noto Serif TC";color:var(--ink)}
+.kinds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1.5px solid #8fa8bb}@media(max-width:960px){.kinds{grid-template-columns:1fr 1fr}}@media(max-width:560px){.kinds{grid-template-columns:1fr}}
+.kinds .card{border-radius:0;background:none;padding:22px 20px 18px;border-inline-start:1px solid var(--line)}.kinds .card:first-child{background:color-mix(in srgb,#A9BBC9 35%,var(--ivory));border:0;border-radius:0 0 30px 0}
+.yr{display:flex;gap:22px;border-bottom:1px solid var(--line);margin:8px 0 18px}.yr a{padding:8px 0;text-decoration:none;color:var(--mute);font:700 20px "Noto Serif TC";border-bottom:3px solid transparent}.yr a.on{color:var(--ink);border-color:#A9BBC9}
+.prov{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 40px}.prov .card{background:none;border-radius:0;border-top:1px solid var(--line);padding:20px 0}</style>
+${OHP.head('exam','一年一次，<br>和身體好好對話','年度健康檢查資訊、合作院所與方案比較。先分清楚：哪些是法律規定、哪些是公司福利、哪些是自費加選。')}
+<section class="band"><div class="wrap">
+ <h2 data-reveal>三種健檢，差在哪裡</h2>
+ <div class="kinds" data-reveal>
+  <div class="card">${tag('law')}<h3>法定一般健康檢查</h3><p>雇主依法應定期實施，勞工有接受義務（職業安全衛生法第20條）。</p><p><b>現行頻率（至2027/12/31）：</b>65歲以上每年1次；40–未滿65歲每3年1次；未滿40歲每5年1次。</p><p>${tag('future')} <b>2028/1/1起：</b>60歲以上每年1次；40–未滿60歲每2年1次；未滿40歲每3年1次（勞工健康保護規則第17條，115年6月26日修正）。從事長期夜間工作者另有長期夜間工作健康檢查（第18條，同日施行）。</p></div>
+  <div class="card">${tag('law')}<h3>特殊健康檢查</h3><p>從事特別危害健康作業（如噪音、游離輻射、特定化學品）者，依作業別定期檢查。本公司是否有此類作業：<span class="ph">〔待公司確認〕</span></p></div>
+  <div class="card">${tag('co')}<h3>公司補助健檢</h3><p>公司提供高於法定的項目或頻率。內容以下方年度方案為準。</p></div>
+  <div class="card"><span class="tag">自費</span><h3>自費加選</h3><p>依個人需求加做的項目，費用自行負擔。建議與醫師討論是否需要。</p></div>
+ </div>
+ ${ys.length?`<h2 style="margin-top:32px">年度方案</h2><nav class="yr" aria-label="年度">${ys.map(y=>`<a class="${y===e?'on':''}" ${y===e?'aria-current="page"':''} href="#exam--${y.year}">${y.year}</a>`).join('')}</nav>
+ <div class="note" style="background:color-mix(in srgb,#A9BBC9 30%,var(--ivory))"><p>${ph(e.intro)}</p><p><b>重要期限：</b>${ph(e.deadline)}</p><p><b>報告繳交：</b>${ph(e.submit)}</p><p><b>報銷程序：</b>${ph(e.reimb)}</p><p><b>資格：</b><span class="ph">〔待公司確認：到職滿多久、約聘／派遣是否適用〕</span></p></div>
+ <h3 style="margin-top:28px">合作院所</h3><div class="prov">${e.providers.map(p=>`<div class="card"><h3>${ph(p.name)}</h3><p>${ph(p.intro)}</p><p>地點：${ph(p.loc)}</p>${p.link?`<a class="btn small" href="${esc(p.link)}" target="_blank" rel="noopener">官方預約連結</a>`:'<span class="ph">〔官方預約連結待提供〕</span>'}</div>`).join('')}</div>
+ <h3 style="margin-top:20px">方案比較</h3>
+ <fieldset style="border:1px solid var(--line);border-radius:4px 20px 4px 20px;padding:14px 18px;margin-bottom:14px"><legend>選擇要比較的院所</legend><div class="row">${e.providers.map(p=>`<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" class="pick" value="${esc(p.id)}" checked style="width:22px;height:22px">${ph(p.name)}</label>`).join('')}</div></fieldset>
+ <div class="scroll" id="cmp"></div>`:'<p>尚未公布任何年度方案。</p>'}
+ <h2 style="margin-top:32px">檢查前準備</h2><ul>${c.prep.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p style="font-size:14px;color:var(--mute)">以院所寄發的通知為準。</p>
+ <h2>常見問題</h2>
+ <details><summary>報告要交給誰？主管會看到嗎？</summary><p>報告由醫護人員或指定專人保存管理，主管不會看到你的完整報告（勞工健康保護規則第24條）。繳交方式：<span class="ph">〔待公司確認〕</span></p></details>
+ <details><summary>報告有紅字怎麼辦？</summary><p>先別緊張。職護會追蹤異常項目並提供健康指導，必要時安排醫師面談或建議就醫。也可以主動預約諮詢。</p></details>
+ ${refList(['osha','lhp'])}
+</div></section>`};
+V.exam.after=arg=>{const c=OHP.C,ys=c.exams.filter(e=>e.status==='published').sort((a,b)=>b.year-a.year);const e=ys.find(x=>String(x.year)===arg)||ys[0];if(!e)return;
+ const draw=()=>{const ids=[...document.querySelectorAll('.pick:checked')].map(i=>i.value),ps=e.providers.filter(p=>ids.includes(p.id));
+  const rows=[['方案',p=>p.packages.map(k=>ph(k.name)).join('<br>')],['費用',p=>p.packages.map(k=>ph(k.price)).join('<br>')],['公司補助',p=>p.packages.map(k=>ph(k.subsidy)).join('<br>')],['檢查項目',p=>p.packages.map(k=>'<ul>'+k.items.map(i=>`<li>${ph(i)}</li>`).join('')+'</ul>').join('')],['自費加選',p=>p.packages.map(k=>k.self.length?'<ul>'+k.self.map(i=>`<li>${ph(i)}</li>`).join('')+'</ul>':'—').join('')],['地點',p=>ph(p.loc)]];
+  $('#cmp').innerHTML=ps.length?`<table class="cmp"><thead><tr><th>項目</th>${ps.map(p=>`<th>${ph(p.name)}</th>`).join('')}</tr></thead><tbody>${rows.map(([n,f])=>`<tr><th scope="row">${n}</th>${ps.map(p=>`<td>${f(p)}</td>`).join('')}</tr>`).join('')}</tbody></table>`:'<p>請至少選擇一家院所。</p>'};
+ document.querySelectorAll('.pick').forEach(i=>i.onchange=draw);draw()};
+
+/* ===== 健康圖書館 ===== */
+const arts=()=>OHP.C.library.articles.filter(a=>a.status==='published');
+V.library=arg=>{const cats=OHP.C.library.cats,cur=arg?decodeURIComponent(arg):'';return`
+<style>.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 40px}.shelf .card{background:none;border-radius:0;border-top:1px solid var(--line);padding:20px 0 20px 18px;border-inline-start:4px solid #C7C0D5}.shelf .card:nth-child(3n+2){border-inline-start-color:#D8B8B6}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}.chips{flex-wrap:wrap;gap:4px 18px!important}.chips button{flex:none;border:0;background:none;color:var(--mute);padding:6px 0;min-height:44px;cursor:pointer;border-bottom:2px solid transparent}.chips button:hover{color:var(--ink)}.chips button[aria-pressed=true]{color:var(--ink);font-weight:700;border-color:#C7C0D5;border-bottom-width:4px}</style>
+${OHP.head('library','慢慢讀，<br>把健康讀懂','用白話文認識常見健康議題。每篇文章都附官方參考資料與最後驗證日期。')}
+<section class="band"><div class="wrap">
+ <label for="ls">搜尋文章</label><input id="ls" type="search" placeholder="例如：血壓、腰圍、篩檢">
+ <div class="chips" role="group" aria-label="分類篩選" style="margin-top:12px"><button data-c="" aria-pressed="${!cur}">全部</button>${cats.map(c=>`<button data-c="${esc(c)}" aria-pressed="${c===cur}">${esc(c)}</button>`).join('')}</div>
+ <div id="lres" class="shelf" style="margin-top:20px"></div>
+</div></section>`};
+V.library.after=arg=>{let cat=arg?decodeURIComponent(arg):'';const draw=()=>{const q=$('#ls').value.trim().toLowerCase();
+ const list=arts().filter(a=>(!cat||a.cat===cat)&&(!q||JSON.stringify(a).toLowerCase().includes(q)));
+ const cats=cat?[cat]:[];const empty=cats.filter(c=>!arts().some(a=>a.cat===c));
+ $('#lres').innerHTML=list.map(a=>`<a class="card link" href="#article--${a.id}"><span class="tag">${esc(a.cat)}</span><h3>${esc(a.title)}</h3><p style="color:var(--mute);font-size:14px">${esc(a.what.slice(0,60))}…</p><small>最後驗證：${esc(a.ver)}</small></a>`).join('')||`<p>${empty.length?'這個分類的文章正在撰寫與驗證中，敬請期待。':'找不到符合的文章。'}</p>`};
+ $('#ls').oninput=draw;document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{cat=b.dataset.c;document.querySelectorAll('.chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});draw()};
+const articleHTML=a=>`<style>.ind td:first-child{font-weight:700;width:40%}</style>
+<section class="band sand"><div class="wrap" style="max-width:860px">
+ <a href="#library--${encodeURIComponent(a.cat)}">← ${esc(a.cat)}</a>
+ <h1>${esc(a.title)}</h1>${a.status!=='published'?`<p><span class="tag pend">${esc(a.status)}：未公開，預覽中</span></p>`:''}
+ <p style="color:var(--mute);font-size:14px">發布／修訂：${esc(a.pub||'—')} · 最後驗證：${esc(a.ver)}</p>
+ <p class="lead">${esc(a.what)}</p>
+ ${a.sym?`<h2>常見症狀</h2><p>${esc(a.sym)}</p>`:''}
+ ${a.risk.length?`<h2>危險因子</h2><ul>${a.risk.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+ ${a.ind.length?`<h2>相關檢查指標</h2><table class="ind stack"><thead><tr><th>指標</th><th>參考值</th></tr></thead><tbody>${a.ind.map(i=>`<tr><td>${esc(i.n)}</td><td>${esc(i.v)}</td></tr>`).join('')}</tbody></table>`:''}
+ ${a.prev.length?`<h2>預防策略</h2><ul>${a.prev.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+ ${a.daily.length?`<details open><summary>每天可以做的事</summary><ul>${a.daily.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`:''}
+ <details open><summary>什麼時候該就醫</summary><p>${esc(a.seek)}</p></details>
+ ${a.emerg?`<div class="note warn"><b>緊急警訊：</b>${esc(a.emerg)}</div>`:''}
+ ${a.quiz&&a.quiz.length?`<h2>小測驗</h2>${a.quiz.map((q,i)=>`<fieldset class="card quiz" data-a="${q.a}" style="margin-bottom:10px"><legend><b>${esc(q.q)}</b></legend>${q.o.map((o,j)=>`<button type="button" class="btn small ghost" data-j="${j}" style="margin:4px">${esc(o)}</button>`).join('')}<p class="qr" aria-live="polite"></p></fieldset>`).join('')}`:''}
+ <h2>相關文章</h2><div class="grid">${arts().filter(x=>x.id!==a.id).sort((x,y)=>(y.cat===a.cat)-(x.cat===a.cat)).slice(0,3).map(x=>`<a class="card link" href="#article--${x.id}"><span class="tag">${esc(x.cat)}</span><h3>${esc(x.title)}</h3></a>`).join('')}</div>
+ ${refList(a.refs)}
+</div></section>`;
+OHP.articleHTML=articleHTML;
+V.article=id=>{const a=OHP.C.library.articles.find(x=>x.id===id&&(x.status==='published'||OHP.role()==='nurse'));return a?articleHTML(a):'<section class="band"><div class="wrap"><p>找不到這篇文章。</p></div></section>'};
+V.article.after=()=>document.querySelectorAll('.quiz').forEach(f=>f.querySelectorAll('button').forEach(b=>b.onclick=()=>{const ok=+b.dataset.j===+f.dataset.a;f.querySelector('.qr').textContent=ok?'答對了！':'再想想看，正確答案是：'+f.querySelectorAll('button')[f.dataset.a].textContent}));
+
+/* ===== 全站搜尋 ===== */
+V.search=()=>{const q=(OHP.query||$('#q').value||'').trim();const lq=q.toLowerCase(),c=OHP.C,hit=s=>JSON.stringify(s).toLowerCase().includes(lq);
+ const R=q?[...arts().filter(hit).map(a=>[`#article--${a.id}`,'衛教',a.title]),...c.programs.filter(hit).map(p=>[`#programs--${p.id}`,'四大計畫',p.name]),...c.faq.filter(hit).map(f=>['#home','常見問題',f.q]),...c.announcements.filter(a=>a.status==='published'&&hit(a)).map(a=>['#home','公告',a.title]),...(hit(c.services)?[['#safety','安全總部','職安、職護、職醫分工']]:[]),...('心血管風險火山framingham'.includes(lq)?[['#volcano','工具','心血管火山']]:[]),...('健檢健康檢查'.includes(lq)?[['#exam','健檢','健檢村']]:[]),...('預約醫師面談諮詢'.includes(lq)?[['#booking','預約','醫師諮詢站']]:[])]:[];
+ return`<section class="band"><div class="wrap"><h1>搜尋：「${esc(q)}」</h1>${R.length?`<ul>${R.map(([h,k,t])=>`<li><span class="tag">${k}</span><a href="${h}">${esc(t)}</a></li>`).join('')}</ul>`:'<p>沒有找到結果，試試其他關鍵字。</p>'}</div></section>`};
+}
+</script>
+<script>
+{
+const {esc,ph,$,today,toast,tag,refList,V,LS}=OHP;
+const ST={draft:'草稿',pending:'待驗證',published:'已發布',archived:'已封存'};
+const stSel=(id,v)=>`<select id="${id}">${Object.entries(ST).map(([k,n])=>`<option value="${k}" ${k===v?'selected':''}>${n}</option>`).join('')}</select>`;
+const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+const fmt=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+
+/* ===== 預約資料（原型：瀏覽器本機） ===== */
+const PEOPLE={E001:'示範員工甲',E002:'示範員工乙',E003:'示範員工丙',nurse:'職護（管理者）'};
+OHP.role=()=>LS.get('ohp.role','E001');
+function seedBook(){const t=new Date(),add=d=>{const x=new Date(t);x.setDate(x.getDate()+d);return fmt(x)};
+ return{sessions:[
+  {id:'s1',date:add(6),start:'14:00',dur:20,n:6,cap:1,open:true,blocked:['15:00'],place:'〔健康中心位置待提供〕'},
+  {id:'s2',date:add(13),start:'09:30',dur:20,n:6,cap:1,open:true,blocked:[],place:'〔健康中心位置待提供〕'},
+  {id:'s3',date:add(27),start:'14:00',dur:30,n:4,cap:1,open:false,blocked:[],place:'〔健康中心位置待提供〕'}],
+  bookings:[{id:'b1',sid:'s1',time:'14:20',emp:'E002',type:'健檢報告說明',status:'active',created:new Date().toISOString()}],
+  policy:{cancelHours:24,maxActive:1},
+  notice:'臨場醫師面談內容會保密。預約時請勿填寫病名或病史，當天再與醫師面對面談即可。'}}
+let B=LS.get('ohp.book',null)||seedBook();
+const saveB=()=>LS.set('ohp.book',B);
+OHP.B=()=>B;
+const slots=s=>[...Array(+s.n)].map((_,i)=>{const[h,m]=s.start.split(':').map(Number),t=h*60+m+i*s.dur;return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')});
+const at=(s,t)=>new Date(s.date+'T'+t+':00');
+const used=(sid,t,ex)=>B.bookings.filter(b=>b.status==='active'&&b.sid===sid&&b.time===t&&b.id!==ex).length;
+const sess=id=>B.sessions.find(s=>s.id===id);
+const activeOf=(emp,ex)=>B.bookings.filter(b=>b.status==='active'&&b.emp===emp&&b.id!==ex&&sess(b.sid)&&at(sess(b.sid),b.time)>new Date());
+const left=s=>slots(s).filter(t=>!s.blocked.includes(t)&&at(s,t)>new Date()).reduce((a,t)=>a+Math.max(0,s.cap-used(s.id,t)),0);
+OHP.upcoming=()=>B.sessions.filter(s=>s.open&&s.date>=today()).sort((a,b)=>a.date.localeCompare(b.date)).map(s=>({date:s.date,start:s.start,left:left(s)})).filter(s=>s.left>0);
+/* 規則檢查：重複預約、超額、關閉、封鎖、過期 */
+function check(sid,t,emp,ex){const s=sess(sid);if(!s)return'場次不存在';if(!s.open)return'此場次尚未開放預約';if(s.blocked.includes(t))return'此時段不開放';if(!slots(s).includes(t))return'時段不存在';
+ if(at(s,t)<=new Date())return'此時段已過';if(used(sid,t,ex)>=s.cap)return'此時段已額滿';
+ if(B.bookings.some(b=>b.status==='active'&&b.emp===emp&&b.sid===sid&&b.time===t&&b.id!==ex))return'你已預約此時段';
+ if(activeOf(emp,ex).length>=B.policy.maxActive)return`每人同時最多保留 ${B.policy.maxActive} 筆有效預約，請先取消或改期`;return''}
+OHP.check=check;
+function book(sid,t,emp,type){const e=check(sid,t,emp);if(e)return{e};const b={id:uid('b'),sid,time:t,emp,type,status:'active',created:new Date().toISOString()};B.bookings.push(b);saveB();return{b}}
+function canCancel(b){const s=sess(b.sid);return s&&(at(s,b.time)-new Date())/36e5>=B.policy.cancelHours}
+OHP.bookApi={book,check,slots,canCancel,seedBook,reset(){B=seedBook();saveB()},get(){return B}};
+
+/* ===== 醫師諮詢站（員工端） ===== */
+let picking=null,moving=null;
+V.booking=()=>{const me=OHP.role(),list=B.sessions.filter(s=>s.open&&s.date>=today()).sort((a,b)=>a.date.localeCompare(b.date)),mine=B.bookings.filter(b=>b.emp===me&&b.status==='active');
+ return`<style>.who-bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;background:color-mix(in srgb,#A9BBC9 30%,var(--ivory));padding:12px 18px;border-radius:2px 18px 2px 18px;font-size:15px}
+.who-bar select{width:auto}
+.day{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr);gap:24px;padding:24px 0;border-top:1px solid var(--line)}@media(max-width:760px){.day{grid-template-columns:1fr}}
+.day .d{font:900 30px/1.1 "Noto Serif TC"}.slots{display:flex;flex-wrap:wrap;gap:10px}
+.slot{min-width:88px;min-height:48px;border:1.5px solid #8fa8bb;background:var(--ivory);color:var(--ink);border-radius:3px 14px 3px 14px;cursor:pointer;font-weight:700}
+.slot:hover:not(:disabled){background:#B4C2AF;border-color:#657568}.slot:disabled{border-style:dashed;color:var(--mute);cursor:not-allowed;font-weight:400;background:none}
+.slot[aria-pressed=true]{background:#657568;color:#FCFAF6;border-color:#657568}
+.confirm{background:var(--ivory);padding:22px;border-radius:30px 4px 30px 4px;margin-top:14px;border:1.5px solid #B4C2AF}
+.mine{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:40px}@media(max-width:860px){.mine{grid-template-columns:1fr}}</style>
+${OHP.head('booking','和職醫約個<br>時間聊聊','選一個方便的時段，當天到健康中心與臨場醫師面談。預約不需要說明病情，你的預約資料只有職護看得到。')}
+<section class="band" style="padding-top:10px"><div class="wrap">
+ <div class="who-bar"><b>原型示範身分</b><label for="role" class="sr" style="margin:0">切換示範身分</label><select id="role">${Object.entries(PEOPLE).map(([k,n])=>`<option value="${k}" ${k===me?'selected':''}>${n}${k!=='nurse'?'（'+k+'）':''}</option>`).join('')}</select><span style="color:var(--mute)">正式版會由公司單一登入（SSO）辨識身分，伺服器端驗證權限。</span>${me==='nurse'?'<a href="#admin--sessions">前往場次管理</a>':''}</div>
+ <div class="note">${esc(B.notice)}<br><small>取消或改期：需於面談前 ${B.policy.cancelHours} 小時完成（〔政策待公司確認〕）。每人同時最多 ${B.policy.maxActive} 筆有效預約。</small></div>
+ ${moving?`<div class="note warn">改期中：請選擇新的時段。<button class="btn small ghost" id="stopMove">取消改期</button></div>`:''}
+ <h2 style="margin-top:28px">可預約場次</h2>
+ ${list.length?list.map(s=>`<div class="day" data-reveal><div><div class="d">${esc(s.date.slice(5).replace('-',' / '))}</div><div style="color:var(--mute)">${esc(s.date.slice(0,4))}・${['日','一','二','三','四','五','六'][new Date(s.date+'T00:00').getDay()]}<br>${ph(s.place)}・每段 ${s.dur} 分鐘</div></div>
+  <div><div class="slots" role="group" aria-label="${esc(s.date)} 時段">${slots(s).map(t=>{const e=check(s.id,t,me,moving||undefined);const full=used(s.id,t)>=s.cap,blk=s.blocked.includes(t);return`<button class="slot" data-s="${s.id}" data-t="${t}" ${e?'disabled':''} aria-pressed="${picking&&picking[0]===s.id&&picking[1]===t}" title="${esc(e||'可預約')}">${t}<br><small>${blk?'不開放':full?'額滿':e&&e.includes('已過')?'已過':e?'不可選':'可預約'}</small></button>`}).join('')}</div>
+  ${picking&&picking[0]===s.id?`<div class="confirm" id="cfm"><h3>確認預約 ${esc(s.date)} ${esc(picking[1])}</h3><label for="btype">想談的方向（選填，不需描述病情）</label><select id="btype"><option>一般健康諮詢</option><option>健檢報告說明</option><option>工作調整或復工</option><option>不便說明</option></select><div class="row" style="margin-top:14px"><button class="btn" id="doBook">${moving?'確認改期':'確認預約'}</button><button class="btn ghost" id="cancelPick">返回</button></div></div>`:''}</div></div>`).join(''):'<p>目前沒有開放的場次，請留意港口公告。</p>'}
+</div></section>
+<section class="band ivory"><div class="wrap mine">
+ <div><div class="kicker">我的預約</div><h2>${esc(PEOPLE[me])}</h2><p style="color:var(--mute)">只有你和職護看得到這些資料。</p></div>
+ <div>${mine.length?mine.map(b=>{const s=sess(b.sid),ok=canCancel(b);return`<div style="border-top:1px solid var(--line);padding:16px 0"><b style="font:700 22px 'Noto Serif TC'">${esc(s?.date)}　${esc(b.time)}</b><br>${ph(s?.place)}・${esc(b.type)}・預約編號 ${esc(b.id.toUpperCase())}<div class="row" style="margin-top:10px">${ok?`<button class="btn small ghost" data-mv="${b.id}">改期</button><button class="btn small ghost" data-cx="${b.id}">取消</button>`:`<small style="color:var(--mute)">已超過可線上取消／改期的期限，請聯絡職護。</small>`}</div></div>`}).join(''):'<p>目前沒有有效的預約。</p>'}
+ <h3 style="margin-top:28px">面談當天</h3><ul><li>請提早5分鐘到場，攜帶員工證〔待確認〕</li><li>可帶健檢報告或用藥清單，讓醫師更了解你</li><li>面談內容保密；需要調整工作時，醫師會先和你討論</li></ul></div>
+</div></section>`};
+V.booking.after=()=>{
+ $('#role').onchange=e=>{LS.set('ohp.role',e.target.value);picking=moving=null;OHP.route()};
+ document.querySelectorAll('.slot').forEach(b=>b.onclick=()=>{picking=[b.dataset.s,b.dataset.t];OHP.route();setTimeout(()=>{const c=$('#cfm');c&&c.scrollIntoView({block:'center'});$('#btype')?.focus()},50)});
+ $('#cancelPick')&&($('#cancelPick').onclick=()=>{picking=null;OHP.route()});
+ $('#stopMove')&&($('#stopMove').onclick=()=>{moving=null;picking=null;OHP.route()});
+ $('#doBook')&&($('#doBook').onclick=()=>{const me=OHP.role(),[sid,t]=picking;
+  if(moving){const b=B.bookings.find(x=>x.id===moving);const e=check(sid,t,me,moving);if(e)return toast(e);b.sid=sid;b.time=t;b.type=$('#btype').value;saveB();moving=picking=null;toast('已改期，系統已更新你的預約');OHP.route();return}
+  const r=book(sid,t,me,$('#btype').value);if(r.e)return toast(r.e);picking=null;toast('預約成功！編號 '+r.b.id.toUpperCase());OHP.route()});
+ document.querySelectorAll('[data-cx]').forEach(x=>x.onclick=()=>{const b=B.bookings.find(y=>y.id===x.dataset.cx);if(!canCancel(b))return toast('已超過取消期限');if(x.dataset.sure){b.status='cancelled';b.cancelBy='employee';saveB();toast('已取消預約');OHP.route()}else{x.dataset.sure=1;x.textContent='再按一次確認取消'}});
+ document.querySelectorAll('[data-mv]').forEach(x=>x.onclick=()=>{moving=x.dataset.mv;picking=null;OHP.route()});
+};
+
+/* ===== 護理師後台（原型） ===== */
+const TABS={ann:'公告',art:'衛教文章',exam:'健檢年度',src:'法規與參考資料',sessions:'諮詢場次',resv:'預約名單',site:'站點設定',backup:'備份與還原'};
+let edit=null;
+V.admin=tab=>{tab=TABS[tab]?tab:'ann';if(OHP.role()!=='nurse')return`<section class="band"><div class="wrap" style="max-width:720px"><div class="kicker">護理師後台</div><h1>需要管理者身分</h1><p>原型以「示範身分切換」模擬登入。正式版須改為公司單一登入，並由伺服器端檢查角色權限；前端隱藏按鈕不算安全控制。</p><button class="btn" id="beNurse">切換為職護示範身分</button></div></section>`;
+ return`<style>.adm{display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px}@media(max-width:860px){.adm{grid-template-columns:1fr}}
+.side a{display:block;padding:10px 12px;text-decoration:none;color:var(--mute);border-inline-start:3px solid transparent}.side a[aria-current]{color:var(--ink);font-weight:700;border-color:#657568;background:var(--ivory)}
+@media(max-width:860px){.side{display:flex;overflow-x:auto}.side a{flex:none;border:0;border-bottom:3px solid transparent}.side a[aria-current]{border-color:#657568}}
+.form{background:var(--ivory);padding:22px;border-radius:4px 24px 4px 24px;margin:16px 0}.st{font-size:13px;padding:1px 8px;border-radius:3px;background:var(--oat);border:1px solid var(--line)}
+.st.published{background:#B4C2AF;color:#2f352e}.st.pending{background:#e8d3a8;color:#3d3010}.st.archived{color:var(--mute)}
+textarea{min-height:90px;line-height:1.6}</style>
+<section class="band" style="padding-top:36px"><div class="wrap"><div class="kicker">護理師後台・原型</div><h1 style="font-size:36px">內容與預約管理</h1><p style="color:var(--mute)">修改後按「儲存」即生效（原型只存在這台電腦的瀏覽器）。狀態設為「已發布」的內容才會出現在員工頁面；「待驗證」不會公開。</p>
+<div class="adm"><nav class="side" aria-label="後台選單">${Object.entries(TABS).map(([k,n])=>`<a href="#admin--${k}" ${k===tab?'aria-current="page"':''}>${n}</a>`).join('')}</nav><div id="ap">${A[tab]()}</div></div></div></section>`};
+V.admin.after=tab=>{if($('#beNurse')){$('#beNurse').onclick=()=>{LS.set('ohp.role','nurse');OHP.route()};return}tab=TABS[tab]?tab:'ann';A[tab].after&&A[tab].after()};
+const A={};
+const lines=s=>s.split('\n').map(x=>x.trim()).filter(Boolean);
+const fld=(id,lab,v,type='text')=>`<label for="${id}">${lab}</label>${type==='area'?`<textarea id="${id}">${esc(v)}</textarea>`:`<input id="${id}" type="${type}" value="${esc(v)}">`}`;
+const val=id=>$('#'+id).value;
+const done=m=>{OHP.save();toast(m||'已儲存');edit=null;OHP.route()};
+
+A.ann=()=>{const L=OHP.C.announcements,a=edit&&L.find(x=>x.id===edit);return`<div class="row" style="justify-content:space-between"><h2>公告</h2><button class="btn small" id="newA">新增公告</button></div>
+ ${a?`<div class="form"><h3>編輯公告</h3>${fld('f-t','標題',a.title)}${fld('f-b','內容',a.body,'area')}${fld('f-d','日期',a.date,'date')}<label for="f-s">狀態</label>${stSel('f-s',a.status)}<label style="display:flex;gap:8px;align-items:center"><input id="f-p" type="checkbox" ${a.pin?'checked':''}>置頂</label><div class="row" style="margin-top:12px"><button class="btn" id="saveA">儲存</button><button class="btn ghost" id="x">取消</button></div></div>`:''}
+ <table class="stack"><thead><tr><th>標題</th><th>日期</th><th>狀態</th><th></th></tr></thead><tbody>${L.map(x=>`<tr><td>${esc(x.title)}</td><td>${esc(x.date)}</td><td><span class="st ${x.status}">${ST[x.status]}</span></td><td><button class="btn small ghost" data-e="${x.id}">編輯</button></td></tr>`).join('')}</tbody></table>`};
+A.ann.after=()=>{const L=OHP.C.announcements;$('#newA').onclick=()=>{const a={id:uid('a'),title:'新公告',body:'',date:today(),status:'draft'};L.unshift(a);edit=a.id;OHP.save();OHP.route()};
+ document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{edit=b.dataset.e;OHP.route()});
+ $('#x')&&($('#x').onclick=()=>{edit=null;OHP.route()});
+ $('#saveA')&&($('#saveA').onclick=()=>{const a=L.find(x=>x.id===edit);Object.assign(a,{title:val('f-t'),body:val('f-b'),date:val('f-d'),status:val('f-s'),pin:$('#f-p').checked});done()})};
+
+A.art=()=>{const L=OHP.C.library.articles,a=edit&&L.find(x=>x.id===edit),S=OHP.C.sources;return`<div class="row" style="justify-content:space-between"><h2>衛教文章</h2><button class="btn small" id="newR">新增文章</button></div>
+ <p style="font-size:14px;color:var(--mute)">每篇文章發布前，請確認所有數值都有官方來源，並更新「最後驗證日期」。無法驗證的內容請維持「待驗證」狀態。</p>
+ ${a?`<div class="form"><h3>編輯：${esc(a.title)}</h3>${fld('r-t','標題',a.title)}<label for="r-c">分類</label><select id="r-c">${OHP.C.library.cats.map(c=>`<option ${c===a.cat?'selected':''}>${esc(c)}</option>`).join('')}</select>
+  <div class="row"><div style="flex:1 1 160px"><label for="r-s">狀態</label>${stSel('r-s',a.status)}</div><div style="flex:1 1 160px">${fld('r-p','發布／修訂日期',a.pub,'date')}</div><div style="flex:1 1 160px">${fld('r-v','最後驗證日期',a.ver==='待驗證'?'':a.ver,'date')}</div></div>
+  ${fld('r-w','簡單說明',a.what,'area')}${fld('r-y','常見症狀',a.sym,'area')}${fld('r-k','危險因子（一行一項）',a.risk.join('\n'),'area')}${fld('r-i','檢查指標（一行一項，格式：名稱｜數值）',a.ind.map(i=>i.n+'｜'+i.v).join('\n'),'area')}${fld('r-pv','預防策略（一行一項）',a.prev.join('\n'),'area')}${fld('r-d','日常管理（一行一項）',a.daily.join('\n'),'area')}${fld('r-sk','何時就醫',a.seek,'area')}${fld('r-e','緊急警訊（可留空）',a.emerg,'area')}
+  <fieldset style="border:1px solid var(--line);border-radius:4px;margin-top:12px"><legend>參考資料</legend>${Object.entries(S).map(([k,s])=>`<label style="display:flex;gap:8px;align-items:flex-start;font-weight:400"><input type="checkbox" class="rf" value="${k}" ${a.refs.includes(k)?'checked':''}>${esc(s.org)}〈${esc(s.title)}〉</label>`).join('')}</fieldset>
+  <div class="row" style="margin-top:14px"><button class="btn" id="saveR">儲存</button><a class="btn ghost" href="#article--${a.id}">預覽</a><button class="btn ghost" id="x">取消</button></div></div>`:''}
+ <table class="stack"><thead><tr><th>標題</th><th>分類</th><th>狀態</th><th>最後驗證</th><th></th></tr></thead><tbody>${L.map(x=>`<tr><td>${esc(x.title)}</td><td>${esc(x.cat)}</td><td><span class="st ${x.status}">${ST[x.status]}</span></td><td>${esc(x.ver)}</td><td><button class="btn small ghost" data-e="${x.id}">編輯</button> <a href="#article--${x.id}">預覽</a></td></tr>`).join('')}</tbody></table>`};
+A.art.after=()=>{const L=OHP.C.library.articles;$('#newR').onclick=()=>{const a={id:uid('r'),cat:OHP.C.library.cats[0],title:'新文章',status:'draft',pub:'',ver:'待驗證',what:'',sym:'',risk:[],ind:[],prev:[],daily:[],seek:'',emerg:'',refs:[],quiz:[]};L.push(a);edit=a.id;OHP.save();OHP.route()};
+ document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{edit=b.dataset.e;OHP.route()});$('#x')&&($('#x').onclick=()=>{edit=null;OHP.route()});
+ $('#saveR')&&($('#saveR').onclick=()=>{const a=L.find(x=>x.id===edit),st=val('r-s'),ver=val('r-v');
+  if(st==='published'&&!ver)return toast('發布前請填寫最後驗證日期');
+  const refs=[...document.querySelectorAll('.rf:checked')].map(i=>i.value);if(st==='published'&&!refs.length)return toast('發布前請至少選擇一項參考資料');
+  Object.assign(a,{title:val('r-t'),cat:val('r-c'),status:st,pub:val('r-p'),ver:ver||'待驗證',what:val('r-w'),sym:val('r-y'),risk:lines(val('r-k')),ind:lines(val('r-i')).map(l=>{const[n,...v]=l.split('｜');return{n,v:v.join('｜')}}),prev:lines(val('r-pv')),daily:lines(val('r-d')),seek:val('r-sk'),emerg:val('r-e'),refs});done()})};
+
+A.exam=()=>{const L=OHP.C.exams.sort((a,b)=>b.year-a.year),e=L.find(x=>x.year===+edit)||L[0];return`<div class="row" style="justify-content:space-between"><h2>健檢年度</h2><button class="btn small" id="newY">複製最新年度為下一年</button></div>
+ <div class="row">${L.map(x=>`<button class="btn small ${x===e?'':'ghost'}" data-y="${x.year}">${x.year}（${ST[x.status]}）</button>`).join('')}</div>
+ ${e?`<div class="form"><h3>${e.year} 年度</h3><label for="y-s">狀態（封存的年度不再顯示於員工端）</label>${stSel('y-s',e.status)}${fld('y-i','年度說明',e.intro,'area')}${fld('y-d','重要期限',e.deadline)}${fld('y-sb','報告繳交方式',e.submit,'area')}${fld('y-r','報銷程序',e.reimb,'area')}
+ ${e.providers.map((p,i)=>{const k=p.packages[0]||{name:'',price:'',subsidy:'',items:[],self:[]};return`<fieldset style="border:1px solid var(--line);border-radius:4px;margin-top:14px"><legend>院所 ${i+1}</legend>${fld('p-n'+i,'院所名稱',p.name)}${fld('p-l'+i,'地址',p.loc)}${fld('p-in'+i,'簡介',p.intro,'area')}${fld('p-k'+i,'官方預約連結（https://）',p.link)}${fld('p-pn'+i,'方案名稱',k.name)}${fld('p-pp'+i,'費用',k.price)}${fld('p-ps'+i,'公司補助',k.subsidy)}${fld('p-it'+i,'檢查項目（一行一項）',k.items.join('\n'),'area')}${fld('p-se'+i,'自費加選（一行一項）',k.self.join('\n'),'area')}<button class="btn small ghost" data-rmp="${i}">移除此院所</button></fieldset>`}).join('')}
+ <div class="row" style="margin-top:14px"><button class="btn ghost" id="addP">新增院所</button><button class="btn" id="saveY">儲存</button></div></div>`:''}`};
+A.exam.after=()=>{const L=OHP.C.exams,e=L.find(x=>x.year===+edit)||L.sort((a,b)=>b.year-a.year)[0];
+ document.querySelectorAll('[data-y]').forEach(b=>b.onclick=()=>{edit=b.dataset.y;OHP.route()});
+ $('#newY').onclick=()=>{const top=L.sort((a,b)=>b.year-a.year)[0],n=OHP.clone(top);n.year=top.year+1;n.status='draft';L.push(n);edit=String(n.year);OHP.save();OHP.route()};
+ const collect=()=>{e.status=val('y-s');e.intro=val('y-i');e.deadline=val('y-d');e.submit=val('y-sb');e.reimb=val('y-r');
+  e.providers.forEach((p,i)=>{const link=val('p-k'+i).trim();Object.assign(p,{name:val('p-n'+i),loc:val('p-l'+i),intro:val('p-in'+i),link:/^https:\/\//.test(link)?link:''});p.packages=[{name:val('p-pn'+i),price:val('p-pp'+i),subsidy:val('p-ps'+i),items:lines(val('p-it'+i)),self:lines(val('p-se'+i))}]})};
+ if(!e)return;edit=String(e.year);
+ $('#addP').onclick=()=>{collect();e.providers.push({id:uid('p'),name:'〔新院所〕',loc:'',intro:'',link:'',packages:[{name:'',price:'',subsidy:'',items:[],self:[]}]});OHP.save();OHP.route()};
+ document.querySelectorAll('[data-rmp]').forEach(b=>b.onclick=()=>{collect();e.providers.splice(+b.dataset.rmp,1);OHP.save();OHP.route()});
+ $('#saveY').onclick=()=>{collect();OHP.save();toast('已儲存 '+e.year+' 年度');OHP.route()}};
+
+A.src=()=>{const S=OHP.C.sources;return`<h2>法規與參考資料</h2><p style="font-size:14px;color:var(--mute)">法規修正時，請到全國法規資料庫核對現行版本，更新「版本／修正」與「最後驗證」。草案或尚未施行的條文，請在標題註明施行日期。</p>
+ ${Object.entries(S).map(([k,s])=>`<div class="form"><b>${esc(s.org)}</b>${fld('s-t'+k,'標題',s.title)}${fld('s-u'+k,'官方網址',s.url)}<div class="row"><div style="flex:1 1 200px">${fld('s-r'+k,'版本／修正日期',s.rev)}</div><div style="flex:1 1 200px">${fld('s-v'+k,'最後驗證（YYYY-MM-DD 或「待驗證」）',s.v)}</div></div><div class="row" style="margin-top:10px"><button class="btn small ghost" data-now="${k}">今天已核對</button><button class="btn small" data-ss="${k}">儲存</button></div></div>`).join('')}`};
+A.src.after=()=>{const S=OHP.C.sources;document.querySelectorAll('[data-now]').forEach(b=>b.onclick=()=>{$('#s-v'+b.dataset.now).value=today()});
+ document.querySelectorAll('[data-ss]').forEach(b=>b.onclick=()=>{const k=b.dataset.ss,u=val('s-u'+k).trim();if(u&&!/^https:\/\//.test(u))return toast('網址需以 https:// 開頭');Object.assign(S[k],{title:val('s-t'+k),url:u,rev:val('s-r'+k),v:val('s-v'+k)||'待驗證'});OHP.save();toast('已儲存')})};
+
+A.sessions=()=>`<h2>諮詢場次</h2><div class="form"><h3>新增場次</h3><div class="row">
+ <div style="flex:1 1 160px">${fld('n-d','日期','', 'date')}</div><div style="flex:1 1 120px">${fld('n-s','開始時間','14:00','time')}</div><div style="flex:1 1 120px">${fld('n-u','每段分鐘數','20','number')}</div><div style="flex:1 1 120px">${fld('n-n','時段數','6','number')}</div><div style="flex:1 1 120px">${fld('n-c','每段名額','1','number')}</div></div>${fld('n-p','地點',OHP.C.site.nurse.room)}
+ <label style="display:flex;gap:8px;align-items:center"><input id="n-o" type="checkbox" checked>立即開放預約</label><button class="btn" id="addS" style="margin-top:12px">新增場次</button></div>
+ ${B.sessions.sort((a,b)=>a.date.localeCompare(b.date)).map(s=>`<div class="form"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${esc(s.date)}　${esc(s.start)} 起・${s.dur} 分 × ${s.n}・每段 ${s.cap} 人</h3><span class="st ${s.open?'published':'archived'}">${s.open?'開放中':'已關閉'}</span></div>
+  <p style="font-size:14px;color:var(--mute)">點選時段可切換「封鎖／開放」。括號內為已預約數。</p>
+  <div class="row">${slots(s).map(t=>`<button class="btn small ${s.blocked.includes(t)?'ghost':''}" data-blk="${s.id}|${t}" aria-pressed="${s.blocked.includes(t)}">${t}（${used(s.id,t)}）${s.blocked.includes(t)?' 封鎖':''}</button>`).join('')}</div>
+  <div class="row" style="margin-top:12px"><button class="btn small ghost" data-tog="${s.id}">${s.open?'關閉報名':'開放報名'}</button><label style="margin:0">名額 <input type="number" min="1" value="${s.cap}" data-cap="${s.id}" style="width:90px;display:inline-block"></label><button class="btn small ghost" data-del="${s.id}">刪除場次</button></div></div>`).join('')}`;
+A.sessions.after=()=>{
+ $('#addS').onclick=()=>{const d=val('n-d'),n=+val('n-n'),u=+val('n-u'),c=+val('n-c');if(!d||d<today())return toast('請選擇今天以後的日期');if(!(n>0&&n<=40&&u>=5&&u<=120&&c>=1&&c<=20))return toast('請確認時段數、分鐘數與名額');
+  B.sessions.push({id:uid('s'),date:d,start:val('n-s'),dur:u,n,cap:c,open:$('#n-o').checked,blocked:[],place:val('n-p')});saveB();toast('已新增場次');OHP.route()};
+ document.querySelectorAll('[data-blk]').forEach(b=>b.onclick=()=>{const[id,t]=b.dataset.blk.split('|'),s=sess(id);if(s.blocked.includes(t))s.blocked=s.blocked.filter(x=>x!==t);else{if(used(id,t))return toast('此時段已有預約，請先在預約名單改期或取消');s.blocked.push(t)}saveB();OHP.route()});
+ document.querySelectorAll('[data-tog]').forEach(b=>b.onclick=()=>{const s=sess(b.dataset.tog);s.open=!s.open;saveB();OHP.route()});
+ document.querySelectorAll('[data-cap]').forEach(i=>i.onchange=()=>{const s=sess(i.dataset.cap),v=+i.value,mx=Math.max(0,...slots(s).map(t=>used(s.id,t)));if(v<Math.max(1,mx)){i.value=s.cap;return toast('名額不可少於已預約人數')}s.cap=v;saveB();toast('已更新名額')});
+ document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const id=b.dataset.del;if(B.bookings.some(x=>x.sid===id&&x.status==='active'))return toast('此場次仍有有效預約，請先處理');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='再按一次確認刪除';return}B.sessions=B.sessions.filter(s=>s.id!==id);saveB();OHP.route()})};
+
+const csv=()=>{const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';return['預約編號,日期,時間,員工代號,諮詢方向,狀態,建立時間'].concat(B.bookings.map(b=>{const s=sess(b.sid);return[b.id.toUpperCase(),s?.date,b.time,b.emp,b.type,b.status==='active'?'有效':'已取消',b.created].map(q).join(',')})).join('\n')};
+A.resv=()=>{const free=B.sessions.filter(s=>s.date>=today()).flatMap(s=>slots(s).filter(t=>!s.blocked.includes(t)&&used(s.id,t)<s.cap&&at(s,t)>new Date()).map(t=>[s.id,t,s.date]));return`<h2>預約名單</h2>
+ <p style="font-size:14px;color:var(--mute)">名單只顯示員工代號與諮詢方向，不含病情。通知與提醒信需串接公司郵件或 Teams，原型未提供。</p>
+ <table class="stack"><thead><tr><th>日期時間</th><th>員工</th><th>方向</th><th>狀態</th><th>管理</th></tr></thead><tbody>${B.bookings.slice().sort((a,b)=>((sess(a.sid)?.date||'')+a.time).localeCompare((sess(b.sid)?.date||'')+b.time)).map(b=>{const s=sess(b.sid);return`<tr><td>${esc(s?.date)} ${esc(b.time)}</td><td>${esc(b.emp)}</td><td>${esc(b.type)}</td><td>${b.status==='active'?'有效':'已取消'}</td><td>${b.status==='active'?`<button class="btn small ghost" data-acx="${b.id}">取消</button> <select data-amv="${b.id}" aria-label="改期到"><option value="">改期到…</option>${free.map(([sid,t,d])=>`<option value="${sid}|${t}">${d} ${t}</option>`).join('')}</select>`:''}</td></tr>`}).join('')||'<tr><td colspan="5">尚無預約</td></tr>'}</tbody></table>
+ <h3 style="margin-top:24px">匯出名單（CSV）</h3><textarea id="csv" readonly style="min-height:140px">${esc(csv())}</textarea><button class="btn small" id="cp" style="margin-top:8px">複製 CSV</button>`};
+A.resv.after=()=>{document.querySelectorAll('[data-acx]').forEach(b=>b.onclick=()=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent='確認取消';return}const x=B.bookings.find(y=>y.id===b.dataset.acx);x.status='cancelled';x.cancelBy='nurse';saveB();toast('已取消');OHP.route()});
+ document.querySelectorAll('[data-amv]').forEach(s=>s.onchange=()=>{if(!s.value)return;const[sid,t]=s.value.split('|'),b=B.bookings.find(y=>y.id===s.dataset.amv),S=sess(sid);if(used(sid,t,b.id)>=S.cap)return toast('該時段已額滿');b.sid=sid;b.time=t;saveB();toast('已改期');OHP.route()});
+ $('#cp').onclick=async()=>{try{await navigator.clipboard.writeText($('#csv').value);toast('已複製，可貼到 Excel')}catch(e){$('#csv').select();toast('請按 Ctrl+C 複製')}}};
+
+A.site=()=>{const n=OHP.C.site.nurse;return`<h2>站點設定</h2><div class="form"><h3>職護聯絡資訊</h3>${fld('c-n','姓名／職稱',n.name)}${fld('c-e','分機',n.ext)}${fld('c-m','信箱',n.email)}${fld('c-r','地點',n.room)}${fld('c-h','服務時間',n.hours)}${fld('c-hc','公司人數與作業性質說明',OHP.C.site.headcount,'area')}</div>
+ <div class="form"><h3>預約政策</h3><div class="row"><div style="flex:1 1 200px">${fld('c-ch','取消／改期期限（面談前幾小時）',B.policy.cancelHours,'number')}</div><div style="flex:1 1 200px">${fld('c-ma','每人同時有效預約上限',B.policy.maxActive,'number')}</div></div>${fld('c-no','預約須知',B.notice,'area')}</div>
+ <button class="btn" id="saveC">儲存</button>`};
+A.site.after=()=>{$('#saveC').onclick=()=>{const n=OHP.C.site.nurse;Object.assign(n,{name:val('c-n'),ext:val('c-e'),email:val('c-m'),room:val('c-r'),hours:val('c-h')});OHP.C.site.headcount=val('c-hc');
+ const ch=+val('c-ch'),ma=+val('c-ma');if(!(ch>=0&&ch<=168&&ma>=1&&ma<=5))return toast('請確認預約政策數值');B.policy={cancelHours:ch,maxActive:ma};B.notice=val('c-no');saveB();done()}};
+
+A.backup=()=>`<h2>備份與還原</h2><p>原型的內容只存在這台電腦。請定期複製下方 JSON 存檔；在其他電腦貼上後按「匯入」即可還原內容（不含預約資料）。</p>
+ <textarea id="bk" style="min-height:220px">${esc(JSON.stringify(OHP.C,null,1))}</textarea>
+ <div class="row" style="margin-top:10px"><button class="btn small" id="cpB">複製</button><button class="btn small ghost" id="imB">匯入貼上的內容</button><button class="btn small ghost" id="rsB">還原為預設示範資料</button></div>`;
+A.backup.after=()=>{$('#cpB').onclick=async()=>{try{await navigator.clipboard.writeText($('#bk').value);toast('已複製')}catch(e){$('#bk').select();toast('請按 Ctrl+C 複製')}};
+ $('#imB').onclick=()=>{try{const d=JSON.parse($('#bk').value);if(!d.library||!d.programs||!d.sources)throw 0;OHP.C=d;OHP.save();toast('已匯入');OHP.route()}catch(e){toast('格式不正確，未匯入')}};
+ $('#rsB').onclick=e=>{if(!e.target.dataset.sure){e.target.dataset.sure=1;e.target.textContent='再按一次確認還原';return}OHP.C=OHP.clone(SEED);OHP.save();OHP.bookApi.reset();B=OHP.bookApi.get();toast('已還原');OHP.route()}};
+}
+</script>
+<script>
+{
+const {esc,ph,$,tag,refList,V}=OHP;
+V.docs=()=>`<style>.doc{max-width:900px}.doc h2{margin-top:48px;padding-top:20px;border-top:1px solid var(--taupe)}.doc table{font-size:15px}.toc{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:15px}</style>
+<section class="band"><div class="wrap doc">
+<div class="kicker">專案文件</div><h1>建置、維護與驗證說明</h1>
+<p class="lead">給職護、資訊部門與管理階層：網站架構、心血管風險方法、待確認清單、部署與隱私安全檢核。</p>
+<nav class="toc" aria-label="文件目錄">${['架構','風險方法','待確認','後台操作','部署維護','隱私安全','法規查證'].map((t,i)=>`<a href="#docs" data-go="d${i}">${t}</a>`).join('')}</nav>
+
+<h2 id="d0">一、資訊架構與需要後端的功能</h2>
+<table class="stack"><thead><tr><th>區域</th><th>內容</th><th>是否需安全後端</th></tr></thead><tbody>
+<tr><td>健康港口（首頁）</td><td>公告、季節提醒、近期場次、職護聯絡、FAQ</td><td>否（公開衛教內容）</td></tr>
+<tr><td>安全總部</td><td>職安／職護／職醫分工、法定與公司服務、隱私</td><td>否</td></tr>
+<tr><td>守護森林</td><td>四大計畫、流程、法規、情境、風險矩陣</td><td>否</td></tr>
+<tr><td>心血管火山</td><td>Framingham 2008 試算（瀏覽器內運算）</td><td>否：不傳送、不儲存</td></tr>
+<tr><td>健檢村</td><td>年度方案、院所比較、準備事項</td><td>內容管理需要（寫入權限）</td></tr>
+<tr><td>醫師諮詢站</td><td>場次、預約、取消、改期</td><td><b>需要</b>：身分驗證、伺服器端授權、資料庫交易防超額</td></tr>
+<tr><td>健康圖書館</td><td>文章、搜尋、分類、小測驗</td><td>內容管理需要</td></tr>
+<tr><td>護理師後台</td><td>公告、文章、法規、健檢、場次、預約、設定、備份</td><td><b>需要</b>：角色權限、稽核紀錄</td></tr></tbody></table>
+<div class="note warn"><b>目前狀態：原型。</b>預約與內容資料存在使用者瀏覽器的 localStorage，不同電腦不共用；身分以「示範身分切換」模擬。正式上線前須依第五節完成後端。</div>
+
+<h2 id="d1">二、心血管風險計算方法</h2>
+<ul><li><b>選用模型：</b>Framingham 一般心血管疾病（General CVD）10年風險方程式，D'Agostino RB Sr 等，Circulation 2008;117:743–753。</li>
+<li><b>選用理由：</b>勞動部職安署《異常工作負荷促發疾病預防指引（第二版）》建議以 Framingham 風險評分或 WHO/ISH 風險圖評估10年心血管風險；本模型的輸入皆為一般健檢項目，預測結果涵蓋冠心病、腦中風、周邊動脈疾病與心臟衰竭，貼近「腦、心血管疾病」的範圍。</li>
+<li><b>適用：</b>30–74歲、無心血管疾病史；研究對象為 8,491 名 Framingham 參與者，追蹤12年。範圍外不計算。</li>
+<li><b>係數來源：</b>PubMed Central 表格與 MSD Manuals 兩處交叉核對一致（2026-12-17）。</li>
+<li><b>分級：</b>依勞動部指引 &lt;10% 低度、10–20% 中度、20–30% 高度、≥30% 極高；邊界值歸入較高一級（指引原文未明定邊界，<span class="ph">〔待職醫確認〕</span>）。</li>
+<li><b>單位：</b>mmol/L 以 ×38.67 換算為 mg/dL。</li></ul>
+<h3>驗證案例</h3>
+<table class="stack"><thead><tr><th>案例</th><th>本站結果</th><th>對照</th></tr></thead><tbody>
+<tr><td>女 61歲、TC 180、HDL 47、SBP 124 未服藥、吸菸、無糖尿病</td><td id="t1"></td><td>原始論文範例 10.48%（Omni Calculator 引用為 10%）</td></tr>
+<tr><td>男 53歲、TC 161、HDL 55、SBP 125 服藥中、不吸菸、糖尿病</td><td id="t2"></td><td>原始論文範例 15.62%（Omni 引用為 15.6%）</td></tr>
+<tr><td>男 45歲、TC 200、HDL 45、SBP 130 未服藥、不吸菸、無糖尿病</td><td id="t3"></td><td>方程式值 6.77%。註：使用「點數表」的工具（如 Omni 計算器）得 7.9%，差異來自點數簡化，非程式錯誤</td></tr></tbody></table>
+<p><b>限制：</b>美國世代建立，未經台灣族群校正；未納入家族史、腎功能、腰圍；不適用於已有心血管疾病、家族性高膽固醇血症、懷孕者。結果僅供衛教篩檢。</p>
+
+<h2 id="d2">三、需由公司／職護提供或確認的資訊</h2>
+<ol>
+<li>全公司勞工人數、各廠區人數、是否有特別危害健康作業及人數（決定醫護人員配置與各計畫是否須書面計畫書）</li>
+<li>職護姓名、分機、信箱、健康中心位置與服務時間</li>
+<li>臨場服務醫師的服務日程、地點、每段面談時間</li>
+<li>預約政策：取消／改期期限、每人有效預約上限、未到處理方式</li>
+<li>四大計畫的公司計畫書、篩選標準、申訴窗口（不法侵害與職場霸凌）</li>
+<li>各年度健檢：合作院所、方案、項目、價格、補助額度、自費項目、預約連結、截止日、報告繳交與報銷流程、適用資格（約聘、派遣）</li>
+<li>公司額外提供的健康福利（員工協助方案、疫苗、健康促進活動）</li>
+<li>人因、不法侵害、母性保護三份技術指引的官方網址</li>
+<li>個人資料保護法最新修正日期與健康資料條次核對</li>
+<li>風險分級邊界值處理方式與衛教內容的醫師審閱</li>
+<li>品牌規範：公司 Logo、是否可使用公司名稱</li></ol>
+
+<h2 id="d3">四、後台操作說明（職護）</h2>
+<ol><li>頁尾點「護理師後台」；原型需先切換為職護示範身分。</li>
+<li><b>狀態：</b>草稿 → 待驗證 → 已發布 → 已封存。只有「已發布」會出現在員工端。</li>
+<li><b>公告：</b>新增後填寫標題、內容、日期，可設置頂。</li>
+<li><b>衛教文章：</b>檢查指標一行一項，用全形「｜」分隔名稱與數值；發布前系統會要求填寫最後驗證日期並勾選參考資料；可先「預覽」。</li>
+<li><b>健檢年度：</b>「複製最新年度為下一年」產生草稿，修改院所與方案後設為已發布；舊年度可保留為已發布（供查閱）或封存。</li>
+<li><b>法規與參考資料：</b>每年至少一次到全國法規資料庫核對，按「今天已核對」後儲存。</li>
+<li><b>諮詢場次：</b>設定日期、時間、每段分鐘、段數、名額；點時段可封鎖；有預約的時段不能封鎖或刪除。</li>
+<li><b>預約名單：</b>可取消、改期、複製 CSV 貼到 Excel。</li>
+<li><b>備份：</b>原型請定期複製 JSON 保存。</li></ol>
+
+<h2 id="d4">五、部署與維護指南</h2>
+<h3>正式版建議架構</h3>
+<ul><li>前端：本頁的靜態網站（可放公司內網網頁伺服器）。</li>
+<li>身分：公司單一登入（Azure AD／Entra ID 或 LDAP，〔依資訊部門現有系統〕），只開放內網或 VPN。</li>
+<li>後端 API 與資料庫：預約、內容、稽核紀錄。所有權限在伺服器端檢查（員工只能讀寫自己的預約；職護角色才可管理）。</li>
+<li>防重複與防超額：資料庫以「場次＋時段＋員工」唯一鍵、名額以交易或列鎖檢查。</li>
+<li>通知：串接公司郵件或 Teams 寄送確認與提醒（不含病情字樣）。</li></ul>
+<h3>年度維護日曆</h3>
+<table class="stack"><thead><tr><th>時間</th><th>工作</th></tr></thead><tbody>
+<tr><td>每年1月</td><td>核對全部法規版本與驗證日期；更新季節提醒</td></tr>
+<tr><td>健檢招標後</td><td>建立新年度健檢方案並發布；封存過期公告</td></tr>
+<tr><td>每月</td><td>建立下個月醫師場次；匯出預約名單</td></tr>
+<tr><td>每季</td><td>檢查衛教文章是否有官方新指引；處理「待驗證」項目</td></tr>
+<tr><td>2027-07-01、2028-01-01</td><td>勞工健康保護規則部分條文施行日：更新健檢頻率說明與標籤</td></tr></tbody></table>
+
+<h2 id="d5">六、隱私與資安檢核清單</h2>
+<table class="stack"><thead><tr><th>項目</th><th>原型</th><th>正式版要求</th></tr></thead><tbody>
+${[['風險計算資料不傳送、不儲存','✓ 已做到','維持；不得加入分析追蹤'],['預約不蒐集病名、病史','✓ 只有非敏感的諮詢方向選項','維持'],['身分驗證','✗ 示範切換','公司 SSO'],['伺服器端角色授權','✗','必要'],['員工只能看到自己的預約','✓ 介面層','伺服器端強制'],['防重複預約與超額','✓ 前端檢查','資料庫交易／唯一鍵'],['網址不含個資','✓ 只用頁面代號','維持'],['第三方追蹤／分析工具','✓ 未使用','若使用需排除健康相關頁面與欄位'],['傳輸加密','依代管環境','HTTPS（TLS 1.2+）'],['稽核紀錄','✗','記錄誰在何時查看或修改預約'],['資料保存與刪除','✗','訂定預約資料保存期限（例如面談後〔待公司訂定〕年）並定期刪除'],['個資告知','✗','預約頁加入個資法告知事項（蒐集目的、類別、期間、權利）'],['備份加密','✗','依公司資安政策'],['無障礙','✓ 鍵盤操作、對比、替代文字、減少動態','正式上線前以工具與實際使用者再檢測']].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table>
+
+<h2 id="d6">七、法規查證摘要（2026-12-17）</h2>
+<ul>
+<li>職業安全衛生法：114年12月19日修正公布，行政院令定自115年7月1日施行；新增第二章之一「職場霸凌之防治」（第22條之1至22條之3）。</li>
+<li>職業安全衛生設施規則：115年6月30日修正（含第324條之3），115年7月1日施行；部分條文116年1月1日施行。</li>
+<li>勞工健康保護規則：115年6月26日修正發布，115年7月1日施行；第5條等116年7月1日施行；第17、18、20、21條等117年1月1日施行（含一般健檢新頻率與長期夜間工作健檢）。</li>
+<li>女性勞工母性健康保護實施辦法：113年5月31日修正。</li>
+<li>異常工作負荷促發疾病預防指引為行政指引（建議作法），網站中以「行政指引・建議」標示，與法定義務區分。</li></ul>
+${refList(['osha','fac','lhp','mat','pdpa','ow','fram','framcoef','msd'])}
+</div></section>`;
+V.docs.after=()=>{const f=OHP.framingham;$('#t1').textContent=(f('F',61,180,47,124,0,1,0)*100).toFixed(2)+'%';$('#t2').textContent=(f('M',53,161,55,125,1,0,1)*100).toFixed(2)+'%';$('#t3').textContent=(f('M',45,200,45,130,0,0,0)*100).toFixed(2)+'%';
+ document.querySelectorAll('[data-go]').forEach(a=>a.onclick=e=>{e.preventDefault();document.getElementById(a.dataset.go).scrollIntoView({behavior:'smooth'})})};
+OHP.route();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+
+</body>
+</html>
